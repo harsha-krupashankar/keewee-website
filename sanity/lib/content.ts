@@ -87,6 +87,15 @@ export async function getFreeAuditPage(opts: FetchOptions) {
   });
 }
 
+/** Read by `/api/forms`, never by a page — see `FREE_AUDIT_BOOKING_URL_QUERY`. */
+export async function getAuditBookingUrl(opts: FetchOptions) {
+  "use cache";
+  return run<string>(opts, {
+    query: Q.FREE_AUDIT_BOOKING_URL_QUERY,
+    tags: [TAG.freeAuditPage],
+  });
+}
+
 export async function getServicesPage(opts: FetchOptions) {
   "use cache";
   return run<T.ServicesPage>(opts, {

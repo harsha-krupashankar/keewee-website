@@ -37,8 +37,8 @@ export const linksPage = defineType({
         "The one call to action on the page. Prefilled with the booking link — change the label or point it elsewhere, but leave it set: the header has nothing else to tap.",
       initialValue: {
         label: "Book a free audit",
-        href: "https://calendly.com/kanan-keewee/30min",
-        openInNewTab: true,
+        href: "/free-audit#book-audit",
+        openInNewTab: false,
       },
     }),
 

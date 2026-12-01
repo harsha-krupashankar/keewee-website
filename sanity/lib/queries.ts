@@ -215,6 +215,7 @@ export const FREE_AUDIT_PAGE_QUERY = defineQuery(/* groq */ `
     formIntro,
     formSuccessSticker,
     formSuccessText,
+    bookingButtonLabel,
     faqHeader ${SECTION_HEADER},
     faqItems[] ${FAQ_ITEM},
     proofHeader ${SECTION_HEADER},
@@ -225,6 +226,16 @@ export const FREE_AUDIT_PAGE_QUERY = defineQuery(/* groq */ `
     ctaButton ${LINK},
     seo ${SEO}
   }
+`);
+
+/**
+ * The Calendly URL. Kept out of `FREE_AUDIT_PAGE_QUERY` on purpose: anything
+ * that query returns is serialized into the page for the client form, so the
+ * link would sit in the HTML for anyone to copy. `/api/forms` reads it with
+ * this instead and hands it back only for a valid audit submission.
+ */
+export const FREE_AUDIT_BOOKING_URL_QUERY = defineQuery(/* groq */ `
+  *[_type == "freeAuditPage"][0].bookingUrl
 `);
 
 // --- Newsletter -----------------------------------------------------------

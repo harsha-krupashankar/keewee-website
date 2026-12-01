@@ -248,6 +248,8 @@ export type FreeAuditPage = {
   formIntro?: string | null;
   formSuccessSticker?: string | null;
   formSuccessText?: string | null;
+  /** Labels the Calendly button. The URL itself only comes back from `/api/forms`. */
+  bookingButtonLabel?: string | null;
   faqHeader?: SectionHeader | null;
   faqItems?: FaqItem[] | null;
   proofHeader?: SectionHeader | null;

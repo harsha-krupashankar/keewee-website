@@ -99,6 +99,23 @@ export const freeAuditPage = defineType({
       rows: 2,
       group: "form",
     }),
+    defineField({
+      name: "bookingUrl",
+      title: "Booking link (Calendly)",
+      type: "url",
+      group: "form",
+      description:
+        "Revealed only after the form is filled in and passes validation. Free-audit CTAs point at this form (/free-audit#book-audit), never at this link directly — that is what keeps every audit lead in the sheet. \"Talk to us\" / \"Book a call\" CTAs link to Calendly directly.",
+      validation: (rule) => rule.required().uri({ scheme: ["https"] }),
+    }),
+    defineField({
+      name: "bookingButtonLabel",
+      title: "Booking button label",
+      type: "string",
+      group: "form",
+      description: "The button shown with the success message. Opens the booking link in a new tab.",
+      validation: (rule) => rule.required(),
+    }),
 
     defineField({
       name: "faqHeader",

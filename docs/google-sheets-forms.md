@@ -185,6 +185,23 @@ function json(obj) {
 }
 ```
 
+## The audit form gates the audit booking
+
+Two kinds of booking CTA, split by wording:
+
+- **Free-audit CTAs** ("Book a free audit", "See what we'd fix →", …) point at
+  `/free-audit#book-audit`. The Calendly URL for those lives in
+  `freeAuditPage.bookingUrl` and is **not** in the page's HTML: `/api/forms`
+  returns it (`{ ok: true, bookingUrl }`) only for an audit submission where
+  every field is filled in and the website looks like a domain, and the form
+  then shows it as a button. So every audit booking has a row in `Audits` first.
+- **Call CTAs** ("Talk to us", "Book a call", "Get on a call with us", the
+  call links inside blog posts and on the referral page) link straight to
+  Calendly in a new tab.
+
+Don't run `scripts/local/gate-calendly.ts` again: it repoints *every* Calendly
+link to the form, including the call CTAs.
+
 ## Payload shapes (for reference)
 
 Sent by `lib/submit-form.ts`, validated in `app/api/forms/route.ts`:
@@ -206,6 +223,7 @@ Sent by `lib/submit-form.ts`, validated in `app/api/forms/route.ts`:
 {
   "formType": "audit",
   "source": "free-audit-page",
+  // all fields required; the response carries `bookingUrl`
   "name": "...", "email": "...", "company": "...", "website": "...", "message": "..."
 }
 

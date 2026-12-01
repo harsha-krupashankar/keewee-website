@@ -33,9 +33,9 @@ export type AuditSubmission = {
   source: string;
   name: string;
   email: string;
-  company?: string;
-  website?: string;
-  message?: string;
+  company: string;
+  website: string;
+  message: string;
 };
 
 /** The `/referral-program` form. Lands in its own sheet tab, `Referrals`. */
@@ -107,7 +107,10 @@ function pushDataLayerEvent(event: string, params: Record<string, unknown> = {})
   window.dataLayer.push({ event, ...params });
 }
 
-export async function submitForm(payload: FormSubmission): Promise<void> {
+/** What `/api/forms` sends back. `bookingUrl` is set for audit submissions only. */
+export type SubmitResult = { bookingUrl?: string | null };
+
+export async function submitForm(payload: FormSubmission): Promise<SubmitResult> {
   const controller = new AbortController();
   // `/api/forms` now replies as soon as the payload validates — the slow
   // upstream write happens after the response — so a healthy request settles
@@ -153,4 +156,7 @@ export async function submitForm(payload: FormSubmission): Promise<void> {
   } else if (payload.formType === "referral") {
     pushDataLayerEvent("referral_submit", { source: payload.source, spoken: payload.spoken });
   }
+
+  const body = (await res.json().catch(() => ({}))) as SubmitResult;
+  return { bookingUrl: typeof body.bookingUrl === "string" ? body.bookingUrl : null };
 }

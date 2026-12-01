@@ -1,4 +1,6 @@
 import { after, type NextRequest } from "next/server";
+import { getAuditBookingUrl } from "@/sanity/lib/content";
+import { PUBLISHED } from "@/sanity/lib/live";
 
 /**
  * Form-submission sink.
@@ -41,9 +43,9 @@ type AuditPayload = {
   source: string;
   name: string;
   email: string;
-  company?: string;
-  website?: string;
-  message?: string;
+  company: string;
+  website: string;
+  message: string;
 };
 
 type ReferralPayload = {
@@ -74,6 +76,9 @@ const ARRAY_MAX = 20;
 const LINKEDIN_URL =
   /^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/(in|pub|company)\/[^\s/?#]+\/?([?#]\S*)?$/i;
 
+/** A bare domain or a URL: `acme.com`, `www.acme.io/pricing`, `https://acme.co`. Mirrored in `FreeAuditForm.tsx`. */
+const WEBSITE_URL = /^(https?:\/\/)?([a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(:\d+)?(\/\S*)?$/i;
+
 const isEmail = (v: unknown): v is string =>
   typeof v === "string" && v.length <= FIELD_MAX && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
 
@@ -99,6 +104,7 @@ type Rejection =
   | "empty-name"
   | "missing-field"
   | "bad-linkedin"
+  | "bad-website"
   | "unknown-form-type";
 
 function validate(body: unknown): Payload | Rejection {
@@ -119,16 +125,23 @@ function validate(body: unknown): Payload | Rejection {
   const str = (v: unknown, max = FIELD_MAX) => sanitize(typeof v === "string" ? v : "", max);
 
   if (b.formType === "audit") {
+    // The success state reveals the booking link, so a row that reaches the
+    // sheet has to be complete — every field is required, not just name/email.
     if (!isEmail(b.email)) return "bad-email";
     if (typeof b.name !== "string" || !b.name.trim()) return "empty-name";
+    const required = ["company", "website", "message"] as const;
+    if (required.some((k) => typeof b[k] !== "string" || !(b[k] as string).trim())) {
+      return "missing-field";
+    }
+    if (!WEBSITE_URL.test((b.website as string).trim())) return "bad-website";
     return {
       formType: "audit",
       source: str(b.source) || "unknown",
-      name: sanitize(b.name.slice(0, FIELD_MAX), FIELD_MAX),
-      email: b.email,
-      company: str(b.company),
-      website: str(b.website),
-      message: str(b.message, MESSAGE_MAX),
+      name: sanitize(b.name.trim(), FIELD_MAX),
+      email: b.email.trim(),
+      company: str((b.company as string).trim()),
+      website: str((b.website as string).trim()),
+      message: str((b.message as string).trim(), MESSAGE_MAX),
     };
   }
 
@@ -281,6 +294,14 @@ export async function POST(request: NextRequest) {
       console.error("Form webhook unreachable:", error);
     }
   });
+
+  // The audit form is the only way to the booking page: the Calendly URL is
+  // not in any page's HTML, and comes back only for a submission that passed
+  // validation above.
+  if (payload.formType === "audit") {
+    const bookingUrl = await getAuditBookingUrl(PUBLISHED);
+    return Response.json({ ok: true, bookingUrl });
+  }
 
   return Response.json({ ok: true });
 }

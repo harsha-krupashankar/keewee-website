@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
+import { safeHref } from "@/lib/safe-href";
 import { SubmissionThrottledError, submitForm } from "@/lib/submit-form";
 import type { FreeAuditPage } from "@/sanity/lib/types";
 
@@ -14,28 +15,47 @@ const inputClass =
  * site ultimately points here (`/free-audit`), so before this existed the
  * page they all funneled into had no way to actually book one — see the
  * "Free Audit page has no way to book a free audit" launch blocker.
+ *
+ * It is also the gate in front of Calendly: the booking link is not in the
+ * page at all. `/api/forms` returns it only once every field is filled in and
+ * the submission passes both this form's checks and the server's. The row in
+ * the sheet is the lead record; Calendly only holds the slot.
  */
+
+/** Same rule as `WEBSITE_URL` in `app/api/forms/route.ts`. */
+const WEBSITE_URL = /^(https?:\/\/)?([a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(:\d+)?(\/\S*)?$/i;
 export default function FreeAuditForm({ page }: { page: FreeAuditPage }) {
   const [submitted, setSubmitted] = useState(false);
+  /** Only ever set from the API response — the page itself never carries it. */
+  const [bookingUrl, setBookingUrl] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<null | "generic" | "throttled">(null);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (submitting) return;
-    const form = new FormData(e.currentTarget);
+    const el = e.currentTarget;
+    const website = el.elements.namedItem("website") as HTMLInputElement;
+    // Required fields are enforced by the browser; this adds the URL shape
+    // check so a typo surfaces inline instead of as a generic server 400.
+    website.setCustomValidity(
+      WEBSITE_URL.test(website.value.trim()) ? "" : "Enter a website like yourcompany.com",
+    );
+    if (!el.reportValidity()) return;
+    const form = new FormData(el);
     setSubmitting(true);
     setError(null);
     try {
-      await submitForm({
+      const result = await submitForm({
         formType: "audit",
         source: "free-audit-page",
         name: String(form.get("name") ?? ""),
         email: String(form.get("email") ?? ""),
         company: String(form.get("company") ?? ""),
         website: String(form.get("website") ?? ""),
-        message: String(form.get("message") ?? ""),
+        message: String(form.get("message") ?? "").trim(),
       });
+      setBookingUrl(result.bookingUrl ?? null);
       setSubmitted(true);
     } catch (err) {
       setError(err instanceof SubmissionThrottledError ? "throttled" : "generic");
@@ -79,10 +99,21 @@ export default function FreeAuditForm({ page }: { page: FreeAuditPage }) {
                 <div className="mb-3 font-sticker text-[32px] tracking-wide text-green">
                   {page.formSuccessSticker || "Got it — thank you!"}
                 </div>
-                <p className="mx-auto max-w-[460px] font-body text-base font-medium leading-relaxed text-body">
-                  {page.formSuccessText ||
-                    "We respond within 48 hours. A real person reads every submission."}
-                </p>
+                {page.formSuccessText && (
+                  <p className="mx-auto max-w-[460px] font-body text-base font-medium leading-relaxed text-body">
+                    {page.formSuccessText}
+                  </p>
+                )}
+                {bookingUrl && page.bookingButtonLabel && (
+                  <a
+                    href={safeHref(bookingUrl)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-block rounded-xl bg-green px-8 py-4 font-display text-[17px] font-bold text-white shadow-[3px_3px_0_#1C1B19] transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_#1C1B19] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-lime-bright focus-visible:outline-offset-[3px]"
+                  >
+                    {page.bookingButtonLabel}
+                  </a>
+                )}
               </div>
             ) : (
               <form onSubmit={handleSubmit}>
@@ -108,6 +139,7 @@ export default function FreeAuditForm({ page }: { page: FreeAuditPage }) {
                       name="website"
                       placeholder="yourwebsite.com"
                       required
+                      onInput={(e) => e.currentTarget.setCustomValidity("")}
                       className={inputClass}
                     />
                   </label>
@@ -120,7 +152,8 @@ export default function FreeAuditForm({ page }: { page: FreeAuditPage }) {
                   <textarea
                     name="message"
                     rows={4}
-                    placeholder="Optional — tell us where it hurts most: traffic, conversion, retention, reporting."
+                    required
+                    placeholder="Tell us where it hurts most: traffic, conversion, retention, reporting."
                     className={`${inputClass} resize-y leading-relaxed`}
                   />
                 </label>
