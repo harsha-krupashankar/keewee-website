@@ -198,6 +198,90 @@ export type PostBody = Array<
     }
 >;
 
+export type ChecklistsPage = {
+  _id: string;
+  _type: "checklistsPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  heroHeadline: Headline;
+  heroIntro?: RichText;
+  heroFan?: {
+    backLeft?: string;
+    backRight?: string;
+    frontTitle?: string;
+    frontChecks?: Array<string>;
+    frontMeta?: string;
+  };
+  emailLabel?: string;
+  emailPlaceholder?: string;
+  heroButton?: string;
+  formNote?: string;
+  submittingLabel?: string;
+  successText?: string;
+  errorText?: string;
+  throttledText?: string;
+  packHeadline?: string;
+  packIntro?: string;
+  checklists: Array<
+    {
+      _key: string;
+    } & ChecklistEntry
+  >;
+  defaultOpen?: number;
+  previewSuffix?: string;
+  restNote?: string;
+  lockedText?: string;
+  unlockButton?: string;
+  downloadButton?: string;
+  ctaHeadline?: Headline;
+  ctaBody?: RichText;
+  ctaButton?: Link;
+  seo?: Seo;
+};
+
+export type Link = {
+  _type: "link";
+  label: string;
+  href: string;
+  openInNewTab?: boolean;
+};
+
+export type RichText = Array<{
+  children?: Array<{
+    marks?: Array<string>;
+    text?: string;
+    _type: "span";
+    _key: string;
+  }>;
+  style?: "normal" | "h3" | "h4" | "blockquote";
+  listItem?: "bullet" | "number";
+  markDefs?: Array<{
+    href: string;
+    openInNewTab?: boolean;
+    _type: "link";
+    _key: string;
+  }>;
+  level?: number;
+  _type: "block";
+  _key: string;
+}>;
+
+export type Headline = Array<{
+  children?: Array<{
+    marks?: Array<string>;
+    text?: string;
+    _type: "span";
+    _key: string;
+  }>;
+  style?: "normal";
+  listItem?: never;
+  markDefs?: null;
+  level?: number;
+  _type: "block";
+  _key: string;
+}>;
+
 export type ReferralPage = {
   _id: string;
   _type: "referralPage";
@@ -282,48 +366,6 @@ export type ReferralPage = {
   callBody?: RichText;
   seo?: Seo;
 };
-
-export type RichText = Array<{
-  children?: Array<{
-    marks?: Array<string>;
-    text?: string;
-    _type: "span";
-    _key: string;
-  }>;
-  style?: "normal" | "h3" | "h4" | "blockquote";
-  listItem?: "bullet" | "number";
-  markDefs?: Array<{
-    href: string;
-    openInNewTab?: boolean;
-    _type: "link";
-    _key: string;
-  }>;
-  level?: number;
-  _type: "block";
-  _key: string;
-}>;
-
-export type Link = {
-  _type: "link";
-  label: string;
-  href: string;
-  openInNewTab?: boolean;
-};
-
-export type Headline = Array<{
-  children?: Array<{
-    marks?: Array<string>;
-    text?: string;
-    _type: "span";
-    _key: string;
-  }>;
-  style?: "normal";
-  listItem?: never;
-  markDefs?: null;
-  level?: number;
-  _type: "block";
-  _key: string;
-}>;
 
 export type NotFoundPage = {
   _id: string;
@@ -742,6 +784,35 @@ export type SanityImageHotspot = {
   width: number;
 };
 
+export type SanityFileAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.fileAsset";
+};
+
+export type ChecklistEntry = {
+  _type: "checklistEntry";
+  name: string;
+  covers: string;
+  previewChecks: Array<
+    {
+      _key: string;
+    } & ChecklistCheck
+  >;
+  pdf?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
+};
+
+export type ChecklistCheck = {
+  _type: "checklistCheck";
+  title: string;
+  detail?: string;
+};
+
 export type PromptCategory = {
   _type: "promptCategory";
   name: string;
@@ -1041,10 +1112,11 @@ export type AllSanitySchemaTypes =
   | Figure
   | Category
   | PostBody
-  | ReferralPage
-  | RichText
+  | ChecklistsPage
   | Link
+  | RichText
   | Headline
+  | ReferralPage
   | NotFoundPage
   | LinksPage
   | PromptLibraryPage
@@ -1064,6 +1136,9 @@ export type AllSanitySchemaTypes =
   | FeedTile
   | SanityImageCrop
   | SanityImageHotspot
+  | SanityFileAssetReference
+  | ChecklistEntry
+  | ChecklistCheck
   | PromptCategory
   | PromptEntry
   | LegalSection
@@ -1872,6 +1947,69 @@ export type SERVICES_PAGE_QUERY_RESULT = {
 } | null;
 
 // Source: sanity/lib/queries.ts
+// Variable: CHECKLISTS_PAGE_QUERY
+// Query: *[_type == "checklistsPage"][0]{    heroHeadline,    heroIntro,    heroFan { backLeft, backRight, frontTitle, frontChecks, frontMeta },    emailLabel,    emailPlaceholder,    heroButton,    formNote,    submittingLabel,    successText,    errorText,    throttledText,    packHeadline,    packIntro,    checklists[] {      name,      covers,      previewChecks[] { title, detail },      "pdfUrl": pdf.asset->url    },    defaultOpen,    previewSuffix,    restNote,    lockedText,    unlockButton,    downloadButton,    ctaHeadline,    ctaBody,    ctaButton { label, href, openInNewTab },    seo { title, description, noIndex, image {  ...,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions} }  }
+export type CHECKLISTS_PAGE_QUERY_RESULT = {
+  heroHeadline: Headline;
+  heroIntro: RichText | null;
+  heroFan: {
+    backLeft: string | null;
+    backRight: string | null;
+    frontTitle: string | null;
+    frontChecks: Array<string> | null;
+    frontMeta: string | null;
+  } | null;
+  emailLabel: string | null;
+  emailPlaceholder: string | null;
+  heroButton: string | null;
+  formNote: string | null;
+  submittingLabel: string | null;
+  successText: string | null;
+  errorText: string | null;
+  throttledText: string | null;
+  packHeadline: string | null;
+  packIntro: string | null;
+  checklists: Array<{
+    name: string;
+    covers: string;
+    previewChecks: Array<{
+      title: string;
+      detail: string | null;
+    }>;
+    pdfUrl: string | null;
+  }>;
+  defaultOpen: number | null;
+  previewSuffix: string | null;
+  restNote: string | null;
+  lockedText: string | null;
+  unlockButton: string | null;
+  downloadButton: string | null;
+  ctaHeadline: Headline | null;
+  ctaBody: RichText | null;
+  ctaButton: {
+    label: string;
+    href: string;
+    openInNewTab: boolean | null;
+  } | null;
+  seo: {
+    title: string | null;
+    description: string | null;
+    noIndex: boolean | null;
+    image: {
+      _type: "figure";
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt: string;
+      caption?: string;
+      lqip: string | null;
+      dimensions: SanityImageDimensions | null;
+    } | null;
+  } | null;
+} | null;
+
+// Source: sanity/lib/queries.ts
 // Variable: PROMPT_LIBRARY_PAGE_QUERY
 // Query: *[_type == "promptLibraryPage"][0]{    heroBadge,    heroStickerA,    heroStickerB,    heroHeadline,    heroIntro,    heroCta { label, href, openInNewTab },    heroBadges,    whyLabel,    whyHeadline,    whyBody,    aiLabel,    aiHeadline,    aiIntro,    aiPlatforms[] { title, description, tag },    warningHeadline,    warningBody,    categories[] {      name,      tagline,      prompts[] {        title,        bestTool,        useCase,        promptText,        tip      }    },    ctaLabel,    ctaHeadline,    ctaBody,    ctaButton { label, href, openInNewTab },    seo { title, description, noIndex, image {  ...,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions} }  }
 export type PROMPT_LIBRARY_PAGE_QUERY_RESULT = {
@@ -2253,7 +2391,7 @@ export type SERVICE_PAGE_QUERY_RESULT = {
 
 // Source: sanity/lib/queries.ts
 // Variable: DISCOVERY_QUERY
-// Query: {  "settings": *[_type == "siteSettings"][0]{    title,    contactEmail,    socialLinks[] { platform, href },    defaultSeo { title, description },    aiDiscovery { summary, pagesHeading, servicesHeading, postsHeading, faqHeading }  },  "pages": *[_type in [    "homePage", "aboutPage", "servicesPage", "blogIndexPage", "faqPage",    "freeAuditPage", "newsletterPage", "promptLibraryPage"  ] && seo.noIndex != true]{    _type,    "title": seo.title,    "description": seo.description  },  "services": *[_type == "servicePage" && defined(slug.current) && seo.noIndex != true]    | order(category asc){      category,      "slug": slug.current,      heroSub,      "description": seo.description,      offerings[] { title }    },  "posts": *[_type == "post" && defined(slug.current) && count(body) > 0 && seo.noIndex != true]    | order(publishedAt desc){      title,      "slug": slug.current,      dek,      publishedAt,      _updatedAt,      "author": author->name,      "category": category->title    },  "faqs": [    ...*[_type == "homePage"][0].faqItems[] { question, answer },    ...(*[_type == "faqGroup"] | order(order asc, title asc))[].items[] { question, answer }  ]}
+// Query: {  "settings": *[_type == "siteSettings"][0]{    title,    contactEmail,    socialLinks[] { platform, href },    defaultSeo { title, description },    aiDiscovery { summary, pagesHeading, servicesHeading, postsHeading, faqHeading }  },  "pages": *[_type in [    "homePage", "aboutPage", "servicesPage", "blogIndexPage", "faqPage",    "freeAuditPage", "newsletterPage", "promptLibraryPage", "checklistsPage"  ] && seo.noIndex != true]{    _type,    "title": seo.title,    "description": seo.description  },  "services": *[_type == "servicePage" && defined(slug.current) && seo.noIndex != true]    | order(category asc){      category,      "slug": slug.current,      heroSub,      "description": seo.description,      offerings[] { title }    },  "posts": *[_type == "post" && defined(slug.current) && count(body) > 0 && seo.noIndex != true]    | order(publishedAt desc){      title,      "slug": slug.current,      dek,      publishedAt,      _updatedAt,      "author": author->name,      "category": category->title    },  "faqs": [    ...*[_type == "homePage"][0].faqItems[] { question, answer },    ...(*[_type == "faqGroup"] | order(order asc, title asc))[].items[] { question, answer }  ]}
 export type DISCOVERY_QUERY_RESULT = {
   settings: {
     title: string;
@@ -2282,6 +2420,11 @@ export type DISCOVERY_QUERY_RESULT = {
       }
     | {
         _type: "blogIndexPage";
+        title: string | null;
+        description: string | null;
+      }
+    | {
+        _type: "checklistsPage";
         title: string | null;
         description: string | null;
       }
@@ -2483,13 +2626,14 @@ declare module "@sanity/client" {
     '\n  *[_type == "referralPage"][0]{\n    eyebrow,\n    sticker,\n    headline,\n    intro,\n    note,\n    form,\n    stepsHeadline,\n    steps[] { title, description, tag },\n    earnHeadline,\n    earnAmount,\n    earnBody,\n    earnNote,\n    whoHeadline,\n    whoAmount,\n    whoBody,\n    termsHeadline,\n    terms,\n    faqHeadline,\n    faqItems[] { question, answer },\n    ctaHeadline,\n    ctaBody,\n    ctaButton { label, href, openInNewTab },\n    ctaContact,\n    thankYouSticker,\n    thankYouHeadline,\n    thankYouBody,\n    thankYouCompanyFallback,\n    thankYouNote,\n    anotherHeadline,\n    anotherBody,\n    anotherButton { label, href, openInNewTab },\n    callHeadline,\n    callBody,\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} }\n  }\n': REFERRAL_PAGE_QUERY_RESULT;
     '\n  *[_type == "linksPage"][0]{\n    cta { label, href, openInNewTab },\n\n    feedTiles[] {\n      _key,\n      image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n      href\n    },\n\n    footerLinks[] { label, href, openInNewTab },\n    footerNote,\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} }\n  }\n': LINKS_PAGE_QUERY_RESULT;
     '\n  *[_type == "servicesPage"][0]{\n    hero { badge, headline, intro, cta { label, href, openInNewTab }, sticker },\n    heroSecondaryCta { label, href, openInNewTab },\n    categories[] {\n      name,\n      headline,\n      intro,\n      layout,\n      featureSticker,\n      items[] { title, description, tag }\n    },\n    auditHeadline,\n    auditBody,\n    auditButton { label, href, openInNewTab },\n    quoteEyebrow,\n    quoteHeadline,\n    quoteIntro,\n    quoteGoalsLabel,\n    quoteGoals,\n    quoteServicesLabel,\n    quoteServiceGroups[] { title, options },\n    quoteMessagePlaceholder,\n    quoteButtonLabel,\n    quoteNote,\n    quoteSuccessSticker,\n    quoteSuccessText,\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} }\n  }\n': SERVICES_PAGE_QUERY_RESULT;
+    '\n  *[_type == "checklistsPage"][0]{\n    heroHeadline,\n    heroIntro,\n    heroFan { backLeft, backRight, frontTitle, frontChecks, frontMeta },\n\n    emailLabel,\n    emailPlaceholder,\n    heroButton,\n    formNote,\n    submittingLabel,\n    successText,\n    errorText,\n    throttledText,\n\n    packHeadline,\n    packIntro,\n    checklists[] {\n      name,\n      covers,\n      previewChecks[] { title, detail },\n      "pdfUrl": pdf.asset->url\n    },\n    defaultOpen,\n    previewSuffix,\n    restNote,\n    lockedText,\n    unlockButton,\n    downloadButton,\n\n    ctaHeadline,\n    ctaBody,\n    ctaButton { label, href, openInNewTab },\n\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} }\n  }\n': CHECKLISTS_PAGE_QUERY_RESULT;
     '\n  *[_type == "promptLibraryPage"][0]{\n    heroBadge,\n    heroStickerA,\n    heroStickerB,\n    heroHeadline,\n    heroIntro,\n    heroCta { label, href, openInNewTab },\n    heroBadges,\n\n    whyLabel,\n    whyHeadline,\n    whyBody,\n\n    aiLabel,\n    aiHeadline,\n    aiIntro,\n    aiPlatforms[] { title, description, tag },\n\n    warningHeadline,\n    warningBody,\n\n    categories[] {\n      name,\n      tagline,\n      prompts[] {\n        title,\n        bestTool,\n        useCase,\n        promptText,\n        tip\n      }\n    },\n\n    ctaLabel,\n    ctaHeadline,\n    ctaBody,\n    ctaButton { label, href, openInNewTab },\n\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} }\n  }\n': PROMPT_LIBRARY_PAGE_QUERY_RESULT;
     '\n  *[_type == "blogIndexPage"][0]{\n    hero { badge, headline, intro, cta { label, href, openInNewTab }, sticker },\n    topReadsHeader { eyebrow, headline, sticker, intro },\n    archiveHeader { eyebrow, headline, sticker, intro },\n    newsletterHeadline,\n    newsletterBody,\n    newsletterCta { label, href, openInNewTab },\n    ctaHeadline,\n    ctaBody,\n    ctaButtons { primary { label, href, openInNewTab }, secondary { label, href, openInNewTab } },\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} },\n    "topReads": *[_type == "post" && featured == true && defined(slug.current)]\n      | order(publishedAt desc)[0...3] {\n  _id,\n  title,\n  "slug": slug.current,\n  dek,\n  publishedAt,\n  "readTime": coalesce(\n    readTime,\n    math::max([1, round(length(pt::text(body)) / 5 / 220)])\n  ),\n  heroImage {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n  category-> { _id, title, "slug": slug.current }\n},\n    "posts": *[_type == "post" && defined(slug.current)]\n      | order(publishedAt desc) {\n  _id,\n  title,\n  "slug": slug.current,\n  dek,\n  publishedAt,\n  "readTime": coalesce(\n    readTime,\n    math::max([1, round(length(pt::text(body)) / 5 / 220)])\n  ),\n  heroImage {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n  category-> { _id, title, "slug": slug.current }\n},\n    "categories": *[_type == "category"] | order(order asc, title asc) { _id, title, "slug": slug.current }\n  }\n': BLOG_INDEX_QUERY_RESULT;
     '\n  *[_type == "post" && defined(slug.current)]{ "slug": slug.current, "updatedAt": _updatedAt }\n': POST_SLUGS_QUERY_RESULT;
     '\n  *[_type == "post" && slug.current == $slug][0]{\n    _id,\n    _updatedAt,\n    title,\n    "slug": slug.current,\n    dek,\n    publishedAt,\n    "readTime": coalesce(\n      readTime,\n      math::max([1, round(length(pt::text(body)) / 5 / 220)])\n    ),\n    heroImage {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n    category-> { _id, title, "slug": slug.current },\n    author-> {\n  _id,\n  name,\n  role,\n  initials,\n  photo {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n  bio,\n  funFact\n},\n    body[]{\n      ...,\n      _type == "figure" => { ..., "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n    },\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} },\n    "related": select(\n      count(related) > 0 => related[]-> {\n  _id,\n  title,\n  "slug": slug.current,\n  dek,\n  publishedAt,\n  "readTime": coalesce(\n    readTime,\n    math::max([1, round(length(pt::text(body)) / 5 / 220)])\n  ),\n  heroImage {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n  category-> { _id, title, "slug": slug.current }\n},\n      *[_type == "post" && slug.current != $slug && category._ref == ^.category._ref]\n        | order(publishedAt desc)[0...3] {\n  _id,\n  title,\n  "slug": slug.current,\n  dek,\n  publishedAt,\n  "readTime": coalesce(\n    readTime,\n    math::max([1, round(length(pt::text(body)) / 5 / 220)])\n  ),\n  heroImage {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n  category-> { _id, title, "slug": slug.current }\n}\n    )\n  }\n': POST_QUERY_RESULT;
     '\n  *[_type == "servicePage" && defined(slug.current)]{ "slug": slug.current, "updatedAt": _updatedAt }\n': SERVICE_SLUGS_QUERY_RESULT;
     '\n  *[_type == "servicePage" && slug.current == $slug][0]{\n    _id,\n    category,\n    "slug": slug.current,\n    heroHeadline,\n    heroSub,\n    problemHeadline,\n    problemBody,\n    offerings[] { title, description, tag },\n    differently,\n    testimonial,\n    faq[] { question, answer },\n    quoteHeadline,\n    serviceScope,\n    serviceCheckboxes,\n    talkHeadline,\n    talkBody,\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} }\n  }\n': SERVICE_PAGE_QUERY_RESULT;
-    '{\n  "settings": *[_type == "siteSettings"][0]{\n    title,\n    contactEmail,\n    socialLinks[] { platform, href },\n    defaultSeo { title, description },\n    aiDiscovery { summary, pagesHeading, servicesHeading, postsHeading, faqHeading }\n  },\n  "pages": *[_type in [\n    "homePage", "aboutPage", "servicesPage", "blogIndexPage", "faqPage",\n    "freeAuditPage", "newsletterPage", "promptLibraryPage"\n  ] && seo.noIndex != true]{\n    _type,\n    "title": seo.title,\n    "description": seo.description\n  },\n  "services": *[_type == "servicePage" && defined(slug.current) && seo.noIndex != true]\n    | order(category asc){\n      category,\n      "slug": slug.current,\n      heroSub,\n      "description": seo.description,\n      offerings[] { title }\n    },\n  "posts": *[_type == "post" && defined(slug.current) && count(body) > 0 && seo.noIndex != true]\n    | order(publishedAt desc){\n      title,\n      "slug": slug.current,\n      dek,\n      publishedAt,\n      _updatedAt,\n      "author": author->name,\n      "category": category->title\n    },\n  "faqs": [\n    ...*[_type == "homePage"][0].faqItems[] { question, answer },\n    ...(*[_type == "faqGroup"] | order(order asc, title asc))[].items[] { question, answer }\n  ]\n}': DISCOVERY_QUERY_RESULT;
+    '{\n  "settings": *[_type == "siteSettings"][0]{\n    title,\n    contactEmail,\n    socialLinks[] { platform, href },\n    defaultSeo { title, description },\n    aiDiscovery { summary, pagesHeading, servicesHeading, postsHeading, faqHeading }\n  },\n  "pages": *[_type in [\n    "homePage", "aboutPage", "servicesPage", "blogIndexPage", "faqPage",\n    "freeAuditPage", "newsletterPage", "promptLibraryPage", "checklistsPage"\n  ] && seo.noIndex != true]{\n    _type,\n    "title": seo.title,\n    "description": seo.description\n  },\n  "services": *[_type == "servicePage" && defined(slug.current) && seo.noIndex != true]\n    | order(category asc){\n      category,\n      "slug": slug.current,\n      heroSub,\n      "description": seo.description,\n      offerings[] { title }\n    },\n  "posts": *[_type == "post" && defined(slug.current) && count(body) > 0 && seo.noIndex != true]\n    | order(publishedAt desc){\n      title,\n      "slug": slug.current,\n      dek,\n      publishedAt,\n      _updatedAt,\n      "author": author->name,\n      "category": category->title\n    },\n  "faqs": [\n    ...*[_type == "homePage"][0].faqItems[] { question, answer },\n    ...(*[_type == "faqGroup"] | order(order asc, title asc))[].items[] { question, answer }\n  ]\n}': DISCOVERY_QUERY_RESULT;
     '{\n  "services": *[_type == "servicePage" && defined(slug.current) && seo.noIndex != true]\n    | order(category asc){\n      category,\n      "slug": slug.current,\n      heroSub,\n      problemHeadline,\n      problemBody,\n      offerings[] { title, description, tag },\n      differently,\n      faq[] { question, answer }\n    },\n  "posts": *[_type == "post" && defined(slug.current) && count(body) > 0 && seo.noIndex != true]\n    | order(publishedAt desc){\n      title,\n      "slug": slug.current,\n      dek,\n      publishedAt,\n      "author": author->name,\n      body\n    }\n}': LLMS_FULL_QUERY_RESULT;
     '\n  *[_type == "legalDoc" && defined(slug.current)] | order(order asc){ "slug": slug.current, "updatedAt": _updatedAt }\n': LEGAL_SLUGS_QUERY_RESULT;
     '\n  *[_type == "legalDoc" && defined(slug.current)] | order(order asc){\n    _id,\n    title,\n    "slug": slug.current,\n    label,\n    intro,\n    updatedAt\n  }\n': LEGAL_DOCS_QUERY_RESULT;

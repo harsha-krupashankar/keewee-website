@@ -371,6 +371,44 @@ export const SERVICES_PAGE_QUERY = defineQuery(/* groq */ `
 
 // --- Prompt library ---------------------------------------------------------
 
+export const CHECKLISTS_PAGE_QUERY = defineQuery(/* groq */ `
+  *[_type == "checklistsPage"][0]{
+    heroHeadline,
+    heroIntro,
+    heroFan { backLeft, backRight, frontTitle, frontChecks, frontMeta },
+
+    emailLabel,
+    emailPlaceholder,
+    heroButton,
+    formNote,
+    submittingLabel,
+    successText,
+    errorText,
+    throttledText,
+
+    packHeadline,
+    packIntro,
+    checklists[] {
+      name,
+      covers,
+      previewChecks[] { title, detail },
+      "pdfUrl": pdf.asset->url
+    },
+    defaultOpen,
+    previewSuffix,
+    restNote,
+    lockedText,
+    unlockButton,
+    downloadButton,
+
+    ctaHeadline,
+    ctaBody,
+    ctaButton ${LINK},
+
+    seo ${SEO}
+  }
+`);
+
 export const PROMPT_LIBRARY_PAGE_QUERY = defineQuery(/* groq */ `
   *[_type == "promptLibraryPage"][0]{
     heroBadge,
@@ -520,7 +558,7 @@ export const DISCOVERY_QUERY = defineQuery(/* groq */ `{
   },
   "pages": *[_type in [
     "homePage", "aboutPage", "servicesPage", "blogIndexPage", "faqPage",
-    "freeAuditPage", "newsletterPage", "promptLibraryPage"
+    "freeAuditPage", "newsletterPage", "promptLibraryPage", "checklistsPage"
   ] && seo.noIndex != true]{
     _type,
     "title": seo.title,

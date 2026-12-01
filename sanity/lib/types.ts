@@ -456,6 +456,54 @@ export type PromptLibraryPage = {
   seo?: Seo | null;
 };
 
+// --- Checklists page -----------------------------------------------------
+
+export type ChecklistCheck = { title: string; detail?: string | null };
+
+export type ChecklistEntry = {
+  name: string;
+  covers: string;
+  previewChecks: ChecklistCheck[];
+  pdfUrl?: string | null;
+};
+
+export type ChecklistsPage = {
+  heroHeadline: Headline;
+  heroIntro?: RichText | null;
+  heroFan?: {
+    backLeft?: string | null;
+    backRight?: string | null;
+    frontTitle?: string | null;
+    frontChecks?: string[] | null;
+    frontMeta?: string | null;
+  } | null;
+
+  emailLabel?: string | null;
+  emailPlaceholder?: string | null;
+  heroButton?: string | null;
+  formNote?: string | null;
+  submittingLabel?: string | null;
+  successText?: string | null;
+  errorText?: string | null;
+  throttledText?: string | null;
+
+  packHeadline?: string | null;
+  packIntro?: string | null;
+  checklists: ChecklistEntry[];
+  defaultOpen?: number | null;
+  previewSuffix?: string | null;
+  restNote?: string | null;
+  lockedText?: string | null;
+  unlockButton?: string | null;
+  downloadButton?: string | null;
+
+  ctaHeadline?: Headline | null;
+  ctaBody?: RichText | null;
+  ctaButton?: Link | null;
+
+  seo?: Seo | null;
+};
+
 // --- Links page -----------------------------------------------------------
 
 /**
@@ -556,7 +604,8 @@ export type DiscoveryPageType =
   | "faqPage"
   | "freeAuditPage"
   | "newsletterPage"
-  | "promptLibraryPage";
+  | "promptLibraryPage"
+  | "checklistsPage";
 
 export type Discovery = {
   settings?: {

@@ -60,7 +60,15 @@ export type ReferralSubmission = {
   notes?: string;
 };
 
+/** The `/checklists` email gate. Lands in its own sheet tab, `Checklists`. */
+export type ChecklistsSubmission = {
+  formType: "checklists";
+  source: string;
+  email: string;
+};
+
 export type FormSubmission =
+  | ChecklistsSubmission
   | SubscribeSubmission
   | QuoteSubmission
   | AuditSubmission

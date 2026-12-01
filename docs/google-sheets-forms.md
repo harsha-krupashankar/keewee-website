@@ -1,6 +1,6 @@
 # Form submissions → Google Sheets
 
-The six public forms POST to `app/api/forms/route.ts`, which forwards each
+The seven public forms POST to `app/api/forms/route.ts`, which forwards each
 submission server-side to a **Google Apps Script Web App**. The script appends a
 row to one **spreadsheet**, on a separate **tab** per form type:
 
@@ -10,6 +10,7 @@ row to one **spreadsheet**, on a separate **tab** per form type:
 | `quote`     | Per-service quote form, Services-index quote form  | `Quotes` |
 | `audit`     | `/free-audit` booking form                         | `Audits` |
 | `referral`  | `/referral-program` form                           | `Referrals` |
+| `checklists`| `/checklists` email gate (hero + preview panel)    | `Checklists` |
 
 The script creates a missing tab on first write, so renaming or deleting one
 just makes a fresh empty tab appear on the next submission — rename the tab
@@ -129,6 +130,11 @@ const TABS = {
       safe(d.source),
     ],
   },
+  checklists: {
+    name: 'Checklists',
+    headers: ['Timestamp', 'Email', 'Source'],
+    row: (d, now) => [now, safe(d.email), safe(d.source)],
+  },
 };
 
 function doPost(e) {
@@ -237,11 +243,14 @@ Sent by `lib/submit-form.ts`, validated in `app/api/forms/route.ts`:
   "contactPhone": "...", "contactLinkedin": "...",
   "spoken": "yes" | "no", "mentionName": "yes" | "no" | "", "notes": "..."
 }
+
+// checklists
+{ "formType": "checklists", "source": "checklists-page", "email": "you@co.com" }
 ```
 
 `source` values: `newsletter-page`, `blog-newsletter-banner` (subscribes);
 `services-index`, `service-page:<scope>` (quotes); `free-audit-page` (audit);
-`referral-page` (referral).
+`referral-page` (referral); `checklists-page` (checklists).
 
 ## Rate limiting
 
@@ -253,7 +262,7 @@ Vercel's `{"error":{...}}` envelope rather than the route's `{"message":...}`.
 
 Two things to know when this looks like "the form is broken":
 
-- **All six public forms share the one path**, so they share one counter per IP.
+- **All seven public forms share the one path**, so they share one counter per IP.
 - The limit was originally `5 / 600s`, which a single visitor could exhaust by
   retrying — and which unrelated visitors behind one mobile CGNAT or office NAT
   address share. That is what made legitimate submissions fail.

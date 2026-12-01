@@ -54,6 +54,10 @@ export const structure: StructureResolver = (S) =>
           S.document().schemaType("promptLibraryPage").documentId("promptLibraryPage")
         ),
       S.listItem()
+        .title("Checklists page")
+        .id("checklistsPage")
+        .child(S.document().schemaType("checklistsPage").documentId("checklistsPage")),
+      S.listItem()
         .title("Referral program page")
         .id("referralPage")
         .child(S.document().schemaType("referralPage").documentId("referralPage")),
