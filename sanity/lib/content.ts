@@ -140,6 +140,14 @@ export async function getNotFoundPage(opts: FetchOptions) {
   });
 }
 
+export async function getChecklistsPage(opts: FetchOptions) {
+  "use cache";
+  return run<T.ChecklistsPage>(opts, {
+    query: Q.CHECKLISTS_PAGE_QUERY,
+    tags: [TAG.checklistsPage],
+  });
+}
+
 export async function getReferralPage(opts: FetchOptions) {
   "use cache";
   return run<T.ReferralPage>(opts, {
@@ -221,6 +229,7 @@ export async function getDiscovery() {
         TAG.freeAuditPage,
         TAG.newsletterPage,
         TAG.promptLibraryPage,
+        TAG.checklistsPage,
         TAG.servicePage,
         TAG.post,
         TAG.person,

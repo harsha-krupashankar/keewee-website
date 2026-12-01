@@ -18,6 +18,7 @@ import {
   titledCard,
 } from "./objects/primitives";
 import { promptCategory, promptEntry } from "./objects/promptLibrary";
+import { checklistCheck, checklistEntry } from "./objects/checklists";
 import { feedTile } from "./objects/links";
 import { aiDiscovery } from "./objects/aiDiscovery";
 import { cookieConsent } from "./objects/cookieConsent";
@@ -41,6 +42,7 @@ import { servicePage } from "./documents/servicePage";
 import { siteSettings } from "./documents/siteSettings";
 
 import { aboutPage } from "./pages/aboutPage";
+import { checklistsPage } from "./pages/checklistsPage";
 import { blogIndexPage } from "./pages/blogIndexPage";
 import { faqPage } from "./pages/faqPage";
 import { freeAuditPage } from "./pages/freeAuditPage";
@@ -70,6 +72,7 @@ export const SINGLETON_TYPES = [
   "linksPage",
   "notFoundPage",
   "referralPage",
+  "checklistsPage",
 ] as const;
 
 export type SingletonType = (typeof SINGLETON_TYPES)[number];
@@ -102,6 +105,8 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   legalSection,
   promptEntry,
   promptCategory,
+  checklistCheck,
+  checklistEntry,
   aiDiscovery,
   cookieConsent,
   feedTile,
@@ -119,6 +124,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   linksPage,
   notFoundPage,
   referralPage,
+  checklistsPage,
 
   // Collections.
   post,

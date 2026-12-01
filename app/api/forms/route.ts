@@ -5,11 +5,11 @@ import { PUBLISHED } from "@/sanity/lib/live";
 /**
  * Form-submission sink.
  *
- * The six public forms (two newsletter subscribes, two custom-quote requests,
- * the free-audit booking, the referral program) POST here. This route forwards
+ * The seven public forms (two newsletter subscribes, two custom-quote requests,
+ * the free-audit booking, the referral program, the `/checklists` email gate) POST here. This route forwards
  * each submission to a Google Apps Script Web App that appends a row to one
  * spreadsheet, on a separate tab per form type (Subscribes / Quotes / Audits /
- * Referrals). See
+ * Referrals / Checklists). See
  * `docs/google-sheets-forms.md` for the Apps Script and setup.
  *
  * The Apps Script URL lives server-side (`GOOGLE_SHEETS_WEBHOOK_URL`, no
@@ -67,7 +67,19 @@ type ReferralPayload = {
   notes: string;
 };
 
-type Payload = SubscribePayload | QuotePayload | AuditPayload | ReferralPayload;
+/** `/checklists` email gate: email only, its own `Checklists` tab. */
+type ChecklistsPayload = {
+  formType: "checklists";
+  source: string;
+  email: string;
+};
+
+type Payload =
+  | SubscribePayload
+  | QuotePayload
+  | AuditPayload
+  | ReferralPayload
+  | ChecklistsPayload;
 
 const FIELD_MAX = 500;
 const MESSAGE_MAX = 2000;
@@ -119,6 +131,15 @@ function validate(body: unknown): Payload | Rejection {
       source: sanitize(typeof b.source === "string" ? b.source : "unknown", FIELD_MAX),
       name: sanitize(b.name.trim(), FIELD_MAX),
       email: b.email,
+    };
+  }
+
+  if (b.formType === "checklists") {
+    if (!isEmail(b.email)) return "bad-email";
+    return {
+      formType: "checklists",
+      source: sanitize(typeof b.source === "string" ? b.source : "unknown", FIELD_MAX),
+      email: b.email.trim(),
     };
   }
 
