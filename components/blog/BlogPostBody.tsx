@@ -3,6 +3,7 @@ import { PortableText, type PortableTextComponents } from "@portabletext/react";
 
 import Container from "@/components/Container";
 import SanityImage from "@/components/sanity/SanityImage";
+import { linkTarget } from "@/lib/link-target";
 import { safeHref } from "@/lib/safe-href";
 import type { Post } from "@/sanity/lib/types";
 
@@ -72,8 +73,7 @@ const components: PortableTextComponents = {
         <a
           href={href}
           className={className}
-          target={value?.openInNewTab ? "_blank" : undefined}
-          rel={value?.openInNewTab ? "noopener noreferrer" : undefined}
+          {...linkTarget(href, value?.openInNewTab)}
         >
           {children}
         </a>

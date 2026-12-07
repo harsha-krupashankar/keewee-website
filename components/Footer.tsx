@@ -2,6 +2,7 @@ import Link from "next/link";
 import Container from "./Container";
 import LogoMark from "./LogoMark";
 import { SocialGlyph, socialLabel } from "./SocialIcons";
+import { linkTarget } from "@/lib/link-target";
 import { safeHref } from "@/lib/safe-href";
 import type { SiteSettings, SocialLink } from "@/sanity/lib/types";
 
@@ -65,6 +66,7 @@ export default function Footer({ settings }: { settings: SiteSettings | null }) 
                     <Link
                       key={item.label}
                       href={safeHref(item.href)}
+                      {...linkTarget(item.href, item.openInNewTab)}
                       className="hover:text-green"
                     >
                       {item.label}
@@ -73,8 +75,7 @@ export default function Footer({ settings }: { settings: SiteSettings | null }) 
                   {group.cta && (
                     <a
                       href={safeHref(group.cta.href)}
-                      target={group.cta.openInNewTab ? "_blank" : undefined}
-                      rel={group.cta.openInNewTab ? "noopener noreferrer" : undefined}
+                      {...linkTarget(group.cta.href, group.cta.openInNewTab)}
                       className="mt-3 font-display font-bold text-green hover:text-green-dark"
                     >
                       {group.cta.label} →

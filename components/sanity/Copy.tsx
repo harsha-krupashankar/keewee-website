@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { linkTarget, opensInNewTab } from "@/lib/link-target";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 
 import type { RichText } from "@/sanity/lib/types";
@@ -54,13 +55,12 @@ function buildComponents(tone: Tone): PortableTextComponents {
         const className =
           "border-b-2 border-border-soft font-semibold transition-colors duration-150 hover:border-green hover:text-green";
 
-        if (external || value?.openInNewTab) {
+        if (external || opensInNewTab(href, value?.openInNewTab)) {
           return (
             <a
               href={href}
               className={className}
-              target={value?.openInNewTab ? "_blank" : undefined}
-              rel={value?.openInNewTab ? "noopener noreferrer" : undefined}
+              {...linkTarget(href, value?.openInNewTab)}
             >
               {children}
             </a>

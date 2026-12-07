@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ReactNode } from "react";
 
+import { linkTarget } from "@/lib/link-target";
 import { safeHref } from "@/lib/safe-href";
 
 type ButtonProps = {
@@ -12,6 +13,8 @@ type ButtonProps = {
    */
   variant?: "primary" | "primary-on-dark" | "ghost";
   className?: string;
+  /** Calendly opens in a new tab regardless; see `linkTarget`. */
+  openInNewTab?: boolean | null;
   onClick?: () => void;
 };
 
@@ -26,12 +29,14 @@ export default function Button({
   children,
   variant = "primary",
   className = "",
+  openInNewTab,
   onClick,
 }: ButtonProps) {
   if (variant === "ghost") {
     return (
       <Link
         href={safeHref(href)}
+        {...linkTarget(href, openInNewTab)}
         onClick={onClick}
         className={`inline-block rounded-xl border-2 border-white/40 font-display font-bold text-paper transition-colors duration-150 hover:bg-paper hover:text-ink ${className}`}
       >
@@ -43,6 +48,7 @@ export default function Button({
   return (
     <Link
       href={safeHref(href)}
+      {...linkTarget(href, openInNewTab)}
       onClick={onClick}
       className={`inline-block rounded-xl bg-green font-display font-bold text-white transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-lime-bright focus-visible:outline-offset-[3px] ${SHADOW[variant]} ${className}`}
     >

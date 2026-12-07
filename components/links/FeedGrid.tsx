@@ -1,4 +1,5 @@
 import SanityImage from "@/components/sanity/SanityImage";
+import { opensInNewTab } from "@/lib/link-target";
 import { safeHref } from "@/lib/safe-href";
 import type { FeedTile } from "@/sanity/lib/types";
 
@@ -31,7 +32,7 @@ export default function FeedGrid({ tiles }: { tiles: FeedTile[] }) {
           <a
             key={tile._key}
             href={safeHref(tile.href)}
-            {...outbound(external)}
+            {...outbound(external || opensInNewTab(tile.href))}
             className="group relative block aspect-square overflow-hidden bg-border-soft transition-transform duration-100 active:scale-[0.965] focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-bright focus-visible:-outline-offset-2 md:rounded-[4px]"
           >
             <SanityImage

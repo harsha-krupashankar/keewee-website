@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { linkTarget } from "@/lib/link-target";
 import { safeHref } from "@/lib/safe-href";
 
 /**
@@ -43,7 +44,7 @@ export function SafeLink({
     <Link
       href={safeHref(href)}
       className={className}
-      {...outbound(openInNewTab)}
+      {...linkTarget(href, openInNewTab)}
       {...rest}
     >
       {children}
