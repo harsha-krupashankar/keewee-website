@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Button from "./Button";
 import Container from "./Container";
 import LogoMark from "./LogoMark";
+import { linkTarget } from "@/lib/link-target";
 import { safeHref } from "@/lib/safe-href";
 import type { Link as LinkValue, NavItem } from "@/sanity/lib/types";
 
@@ -245,8 +246,7 @@ function MobileNavLink({
   return (
     <a
       href={safeHref(link.href)}
-      target={link.openInNewTab ? "_blank" : undefined}
-      rel={link.openInNewTab ? "noopener noreferrer" : undefined}
+      {...linkTarget(link.href, link.openInNewTab)}
       onClick={onNavigate}
       className={`rounded-lg px-2.5 py-2.5 ${isActive ? "text-green" : "hover:text-green"}`}
     >
@@ -260,8 +260,7 @@ function NavLink({ link, isActive }: { link: LinkValue; isActive: boolean }) {
   return (
     <a
       href={safeHref(link.href)}
-      target={link.openInNewTab ? "_blank" : undefined}
-      rel={link.openInNewTab ? "noopener noreferrer" : undefined}
+      {...linkTarget(link.href, link.openInNewTab)}
       className={`group relative py-1 hover:text-green ${
         isActive ? "text-green" : ""
       }`}
@@ -343,8 +342,7 @@ function NavDropdown({
               <a
                 key={`menu-link-${link.label}`}
                 href={safeHref(link.href)}
-                target={link.openInNewTab ? "_blank" : undefined}
-                rel={link.openInNewTab ? "noopener noreferrer" : undefined}
+                {...linkTarget(link.href, link.openInNewTab)}
                 onClick={onClose}
                 className={`block rounded-lg px-3 py-2 hover:bg-green-bg hover:text-green ${
                   link.href === pathname ? "text-green" : ""

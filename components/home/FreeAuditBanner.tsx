@@ -3,6 +3,7 @@ import Reveal from "@/components/Reveal";
 import Copy from "@/components/sanity/Copy";
 import Headline from "@/components/sanity/Headline";
 import type { HomePage } from "@/sanity/lib/types";
+import { linkTarget } from "@/lib/link-target";
 
 export default function FreeAuditBanner({ page }: { page: HomePage }) {
   const header = page.auditHeader;
@@ -37,6 +38,7 @@ export default function FreeAuditBanner({ page }: { page: HomePage }) {
                 {page.auditCta && (
                   <a
                     href={page.auditCta.href}
+                    {...linkTarget(page.auditCta.href)}
                     className="inline-block rounded-xl bg-green px-7 py-4 font-display text-[17px] font-bold text-white shadow-[3px_3px_0_#1C1B19] transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_#1C1B19] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-lime-bright focus-visible:outline-offset-[3px]"
                   >
                     {page.auditCta.label}

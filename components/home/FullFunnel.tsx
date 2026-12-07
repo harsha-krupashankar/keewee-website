@@ -7,6 +7,7 @@ import Reveal from "@/components/Reveal";
 import Copy from "@/components/sanity/Copy";
 import Headline from "@/components/sanity/Headline";
 import type { HomePage } from "@/sanity/lib/types";
+import { linkTarget } from "@/lib/link-target";
 
 /** Stage numbering is positional, so reordering in the Studio never leaves gaps. */
 function stageNumber(index: number) {
@@ -199,8 +200,7 @@ export default function FullFunnel({ page }: { page: HomePage }) {
                 {cta?.href ? (
                   <Link
                     href={cta.href}
-                    target={cta.openInNewTab ? "_blank" : undefined}
-                    rel={cta.openInNewTab ? "noopener noreferrer" : undefined}
+                    {...linkTarget(cta.href, cta.openInNewTab)}
                     className={panelClassName}
                   >
                     {content}

@@ -1,6 +1,7 @@
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import type { Link as LinkValue, ServicePage } from "@/sanity/lib/types";
+import { linkTarget } from "@/lib/link-target";
 
 export default function ServiceTalkToUs({
   doc,
@@ -40,6 +41,7 @@ export default function ServiceTalkToUs({
             {cta && (
               <a
                 href={cta.href}
+                {...linkTarget(cta.href)}
                 className="inline-block rounded-xl bg-green px-7.5 py-4 font-display text-[17px] font-bold text-white shadow-[3px_3px_0_rgba(0,0,0,0.5)] transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_rgba(0,0,0,0.5)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-lime-bright focus-visible:outline-offset-[3px]"
               >
                 {cta.label}

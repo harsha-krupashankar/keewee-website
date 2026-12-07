@@ -5,6 +5,7 @@ import Reveal from "@/components/Reveal";
 import Copy from "@/components/sanity/Copy";
 import Headline from "@/components/sanity/Headline";
 import type { HomePage } from "@/sanity/lib/types";
+import { linkTarget } from "@/lib/link-target";
 
 export default function Hero({ page }: { page: HomePage }) {
   return (
@@ -86,6 +87,7 @@ export default function Hero({ page }: { page: HomePage }) {
             {page.heroCta?.secondary && (
               <a
                 href={page.heroCta.secondary.href}
+                {...linkTarget(page.heroCta.secondary.href)}
                 className="group border-b-[2.5px] border-border-soft pb-0.5 font-display text-lg font-bold text-ink transition-colors duration-150 hover:border-green hover:text-green"
               >
                 {page.heroCta.secondary.label}{" "}

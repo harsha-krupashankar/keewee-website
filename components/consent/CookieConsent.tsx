@@ -5,6 +5,7 @@ import { useSyncExternalStore } from "react";
 
 import { CONSENT_EVENT, getStoredConsent, setConsent } from "@/lib/consent";
 import type { CookieConsent as CookieConsentContent } from "@/sanity/lib/types";
+import { linkTarget } from "@/lib/link-target";
 
 /**
  * Site-wide cookie consent banner, rendered once by `SiteShell`.
@@ -51,8 +52,7 @@ export default function CookieConsent({
                 {" "}
                 <Link
                   href={content.policyLink.href}
-                  target={content.policyLink.openInNewTab ? "_blank" : undefined}
-                  rel={content.policyLink.openInNewTab ? "noopener noreferrer" : undefined}
+                  {...linkTarget(content.policyLink.href, content.policyLink.openInNewTab)}
                   className="underline underline-offset-2 hover:text-lime"
                 >
                   {content.policyLink.label}

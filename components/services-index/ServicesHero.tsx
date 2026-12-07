@@ -4,6 +4,7 @@ import Reveal from "@/components/Reveal";
 import Copy from "@/components/sanity/Copy";
 import Headline from "@/components/sanity/Headline";
 import type { Link as LinkValue, PageHero } from "@/sanity/lib/types";
+import { linkTarget } from "@/lib/link-target";
 
 /**
  * Left-aligned hero for the services index. Unlike the shared
@@ -72,6 +73,7 @@ export default function ServicesHero({
               {secondaryCta && (
                 <a
                   href={secondaryCta.href}
+                  {...linkTarget(secondaryCta.href)}
                   className="border-b-[2.5px] border-border-soft pb-0.5 font-display text-[17px] font-bold text-ink transition-colors duration-150 hover:border-green hover:text-green"
                 >
                   {secondaryCta.label}

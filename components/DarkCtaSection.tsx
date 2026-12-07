@@ -4,6 +4,7 @@ import Reveal from "./Reveal";
 import Copy from "./sanity/Copy";
 import Headline from "./sanity/Headline";
 import type { Cta, Headline as HeadlineValue, Link, RichText } from "@/sanity/lib/types";
+import { linkTarget } from "@/lib/link-target";
 
 /**
  * The dark closing panel that ends About, FAQ, Free audit, Newsletter and Blog.
@@ -95,6 +96,7 @@ export default function DarkCtaSection({
               <div className="mt-4">
                 <a
                   href={secondaryHref}
+                  {...linkTarget(secondaryHref)}
                   className="border-b-2 border-lime font-display text-sm font-bold text-paper"
                 >
                   {secondaryLabel}
