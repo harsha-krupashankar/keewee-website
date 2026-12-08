@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import DarkCtaSection from "@/components/DarkCtaSection";
+import JsonLd from "@/components/JsonLd";
 import PerspectiveGate from "@/components/PerspectiveGate";
 import SiteShell from "@/components/SiteShell";
 import BlogArchive from "@/components/blog/BlogArchive";
 import BlogHero from "@/components/blog/BlogHero";
 import BlogNewsletterBanner from "@/components/blog/BlogNewsletterBanner";
 import BlogTopReads from "@/components/blog/BlogTopReads";
+import { blogIndex } from "@/lib/jsonLd";
 import { metadataFrom } from "@/lib/metadata";
 import { getBlogIndex, getSiteSettings } from "@/sanity/lib/content";
 import { PUBLISHED, type FetchOptions } from "@/sanity/lib/live";
@@ -30,6 +32,7 @@ async function Content({ opts }: { opts: FetchOptions }) {
 
   return (
     <SiteShell opts={opts}>
+      <JsonLd data={blogIndex(page)} />
       <BlogHero hero={page.hero} />
       <BlogTopReads header={page.topReadsHeader} posts={page.topReads} />
       <BlogNewsletterBanner page={page} />

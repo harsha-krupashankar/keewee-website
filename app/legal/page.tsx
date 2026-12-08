@@ -13,6 +13,7 @@ import { PUBLISHED, type FetchOptions } from "@/sanity/lib/live";
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings(PUBLISHED);
   return metadataFrom({
+    seo: settings?.legalIndexSeo,
     settings,
     title: `Legal — ${settings?.title ?? "keewee.in"}`,
     description: "Privacy policy, terms of service, and the other fine print.",

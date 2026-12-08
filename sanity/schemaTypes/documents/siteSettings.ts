@@ -139,6 +139,14 @@ export const siteSettings = defineType({
       description: "Used whenever a page has not set its own.",
     }),
     defineField({
+      name: "legalIndexSeo",
+      title: "Legal index SEO",
+      type: "seo",
+      group: "seo",
+      description:
+        "Title and description for /legal, the index of legal documents. It has no document of its own to hold them.",
+    }),
+    defineField({
       name: "aiDiscovery",
       title: "AI discovery",
       type: "aiDiscovery",

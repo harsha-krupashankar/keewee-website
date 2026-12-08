@@ -12,7 +12,7 @@ import ServiceProblem from "@/components/services/ServiceProblem";
 import ServiceQuoteForm from "@/components/services/ServiceQuoteForm";
 import ServiceTalkToUs from "@/components/services/ServiceTalkToUs";
 import ServiceTestimonial from "@/components/services/ServiceTestimonial";
-import { faqPage, service } from "@/lib/jsonLd";
+import { breadcrumbs, faqPage, service } from "@/lib/jsonLd";
 import { metadataFrom } from "@/lib/metadata";
 import {
   getServicePage,
@@ -69,7 +69,18 @@ async function Content({ slug, opts }: { slug: string; opts: FetchOptions }) {
 
   return (
     <SiteShell opts={opts}>
-      <JsonLd data={[service(doc), faqPage(doc.faq)]} />
+      <JsonLd
+        data={[
+          service(doc),
+          faqPage(doc.faq),
+          breadcrumbs({
+            settings,
+            section: "/services",
+            name: doc.category,
+            path: `/services/${doc.slug}`,
+          }),
+        ]}
+      />
       <ServiceHero doc={doc} cta={cta} />
       <ServiceProblem doc={doc} />
       <ServiceOfferings doc={doc} />
