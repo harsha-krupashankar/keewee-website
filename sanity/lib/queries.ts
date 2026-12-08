@@ -89,7 +89,8 @@ export const SITE_SETTINGS_QUERY = defineQuery(/* groq */ `
     },
     footerNote,
     socialLinks[] { platform, href },
-    defaultSeo ${SEO}
+    defaultSeo ${SEO},
+    legalIndexSeo ${SEO}
   }
 `);
 

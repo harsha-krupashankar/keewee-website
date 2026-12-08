@@ -132,6 +132,7 @@ export type SiteSettings = {
   footerNote?: string | null;
   socialLinks?: SocialLink[] | null;
   defaultSeo?: Seo | null;
+  legalIndexSeo?: Seo | null;
 };
 
 // --- Pages ----------------------------------------------------------------

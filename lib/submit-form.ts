@@ -95,7 +95,7 @@ export class SubmissionThrottledError extends Error {
 
 declare global {
   interface Window {
-    dataLayer?: Object[];
+    dataLayer?: object[];
   }
 }
 

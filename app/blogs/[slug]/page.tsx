@@ -8,7 +8,7 @@ import BlogAuthorBio from "@/components/blog/BlogAuthorBio";
 import BlogPostBody from "@/components/blog/BlogPostBody";
 import BlogPostHeader from "@/components/blog/BlogPostHeader";
 import BlogRelatedPosts from "@/components/blog/BlogRelatedPosts";
-import { blogPosting } from "@/lib/jsonLd";
+import { blogPosting, breadcrumbs } from "@/lib/jsonLd";
 import { metadataFrom } from "@/lib/metadata";
 import {
   getPost,
@@ -61,12 +61,22 @@ export default async function BlogPostRoute({
 }
 
 async function Content({ slug, opts }: { slug: string; opts: FetchOptions }) {
-  const post = await getPost(slug, opts);
+  const [post, settings] = await Promise.all([getPost(slug, opts), getSiteSettings(opts)]);
   if (!post) notFound();
 
   return (
     <SiteShell opts={opts}>
-      <JsonLd data={blogPosting(post)} />
+      <JsonLd
+        data={[
+          blogPosting(post),
+          breadcrumbs({
+            settings,
+            section: "/blogs",
+            name: post.title,
+            path: `/blogs/${post.slug}`,
+          }),
+        ]}
+      />
       <BlogPostHeader post={post} />
       <BlogPostBody post={post} />
       <BlogAuthorBio post={post} />
