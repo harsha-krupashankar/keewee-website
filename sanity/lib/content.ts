@@ -67,7 +67,7 @@ export async function getAboutPage(opts: FetchOptions) {
   "use cache";
   return run<T.AboutPage>(opts, {
     query: Q.ABOUT_PAGE_QUERY,
-    tags: [TAG.aboutPage, TAG.person],
+    tags: [TAG.aboutPage, TAG.servicePage],
   });
 }
 

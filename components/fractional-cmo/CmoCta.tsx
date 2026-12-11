@@ -6,7 +6,7 @@ import Copy from "@/components/sanity/Copy";
 import { linkTarget } from "@/lib/link-target";
 import { safeHref } from "@/lib/safe-href";
 import type { FractionalCmoPage } from "@/sanity/lib/types";
-import SectionHeading from "./SectionHeading";
+import SectionHeading from "@/components/SectionHeading";
 
 /** Full-bleed ink band closing `/fractional-cmo`. */
 export default function CmoCta({ page }: { page: FractionalCmoPage }) {

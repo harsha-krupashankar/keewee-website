@@ -26,6 +26,8 @@ export const headline = defineType({
           { title: "Green text", value: "green" },
           { title: "Lime text", value: "lime" },
           { title: "Rust text", value: "rust" },
+          { title: "Muted text", value: "muted" },
+          { title: "Struck out", value: "strike" },
         ],
         annotations: [],
       },

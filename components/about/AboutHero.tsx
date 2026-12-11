@@ -1,16 +1,23 @@
-import { CSSProperties } from "react";
+import Link from "next/link";
+
+import Button from "@/components/Button";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import Copy from "@/components/sanity/Copy";
 import Headline from "@/components/sanity/Headline";
-import type { PageHero } from "@/sanity/lib/types";
+import { linkTarget } from "@/lib/link-target";
+import { safeHref } from "@/lib/safe-href";
+import type { AboutPage } from "@/sanity/lib/types";
 
-export default function AboutHero({ hero }: { hero?: PageHero | null }) {
-  if (!hero) return null;
+/** Oversized title on the dotted paper ground the other landing pages use. */
+export default function AboutHero({ page }: { page: AboutPage }) {
+  const { primary, secondary } = page.heroCta ?? {};
+  if (!page.heroHeadline?.length) return null;
 
   return (
-    <section className="relative overflow-hidden bg-paper pb-14 pt-14 md:pb-16 md:pt-16">
+    <section className="relative overflow-hidden bg-paper pb-20 pt-12 md:pb-28 md:pt-20">
       <div
+        aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.045]"
         style={{
           backgroundImage: "radial-gradient(#1C1B19 1.3px, transparent 1.7px)",
@@ -18,45 +25,56 @@ export default function AboutHero({ hero }: { hero?: PageHero | null }) {
         }}
       />
       <div
-        className="pointer-events-none absolute right-0 top-6 hidden select-none font-display text-[190px] font-extrabold leading-[0.8] tracking-[-0.04em] text-transparent [-webkit-text-stroke:2px_#E1DACB] lg:block"
+        aria-hidden
+        className="pointer-events-none absolute -bottom-24 right-10 hidden select-none font-display text-[340px] font-extrabold leading-[0.8] tracking-[-0.04em] text-transparent [-webkit-text-stroke:2px_#E1DACB] lg:block"
         style={{ transform: "rotate(-4deg)" }}
       >
         *
       </div>
-      {hero.sticker && (
-        <div
-          className="absolute right-12 top-10 z-[4] hidden animate-bob-a rounded-lg border-2 border-ink bg-lime px-3.5 py-1.5 font-sticker text-xl text-ink shadow-[3px_3px_0_#1C1B19] sm:block"
-          style={{ "--r": "6deg" } as CSSProperties}
-        >
-          {hero.sticker}
-        </div>
-      )}
-      <div className="pointer-events-none absolute bottom-9 left-16 z-[1] hidden animate-spin-slow text-[30px] text-green sm:block">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute bottom-8 left-8 animate-spin-slow text-2xl text-green sm:left-16"
+      >
         ✱
       </div>
 
-      <Container className="relative z-[2]">
-        <div className="mx-auto flex max-w-[820px] flex-col items-center text-center">
-          {hero.badge && (
-            <Reveal className="mb-5.5 inline-flex items-center gap-2.5 rounded-full border border-border bg-white px-4 py-1.5 shadow-[0_6px_18px_rgba(28,27,25,0.05)]">
-              <span className="font-display text-xs font-bold uppercase tracking-[0.1em] text-green">
-                {hero.badge}
-              </span>
-            </Reveal>
+      <Container className="relative">
+        <Reveal eager y={18}>
+          <h1 className="font-display text-[clamp(72px,10vw,150px)] font-extrabold leading-[0.85] tracking-[-0.06em] text-ink">
+            <Headline value={page.heroHeadline} />
+          </h1>
+        </Reveal>
+        <Reveal eager y={18}>
+          {page.heroLead && (
+            <p className="mt-8 max-w-[520px] font-display text-[clamp(22px,2vw,28px)] font-bold leading-tight tracking-[-0.01em] text-ink">
+              <Headline value={page.heroLead} />
+            </p>
           )}
+          <Copy
+            value={page.heroIntro}
+            className="mt-3.5 max-w-[460px] font-body text-base font-medium leading-relaxed text-body"
+          />
+        </Reveal>
 
-          <Reveal eager delay={80} y={18}>
-            <h1 className="mb-5.5 font-display text-[38px] font-extrabold leading-[1.15] tracking-[-0.035em] text-ink text-pretty sm:text-[52px] lg:text-[64px]">
-              <Headline value={hero.headline} />
-            </h1>
-          </Reveal>
-
-          <Reveal delay={160} y={18}>
-            <Copy
-              value={hero.intro}
-              className="max-w-[640px] font-body text-lg font-medium leading-relaxed text-body sm:text-[19px]"
-            />
-          </Reveal>
+        <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+          {primary && (
+            <Button
+              href={primary.href}
+              openInNewTab={primary.openInNewTab}
+              className="px-7 py-4 text-[17px]"
+            >
+              {primary.label}
+            </Button>
+          )}
+          {secondary && (
+            <Link
+              href={safeHref(secondary.href)}
+              {...linkTarget(secondary.href, secondary.openInNewTab)}
+              className="py-2 font-display text-[17px] font-bold text-green underline underline-offset-4 hover:text-green-dark"
+            >
+              {secondary.label}
+            </Link>
+          )}
         </div>
       </Container>
     </section>

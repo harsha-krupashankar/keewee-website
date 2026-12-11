@@ -7,8 +7,8 @@ import type { Cta, Headline as HeadlineValue, Link, RichText } from "@/sanity/li
 import { linkTarget } from "@/lib/link-target";
 
 /**
- * The dark closing panel that ends About, FAQ, Free audit, Newsletter and Blog.
- * They were five near-identical blocks; the only real differences were the
+ * The dark closing panel that ends FAQ, Free audit, Newsletter and Blog.
+ * They were near-identical blocks; the only real differences were the
  * section padding and whether a second button existed.
  */
 export default function DarkCtaSection({

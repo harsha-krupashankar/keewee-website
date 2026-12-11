@@ -198,24 +198,35 @@ export type Person = {
 };
 
 export type AboutPage = {
-  hero?: PageHero | null;
-  whatWeAreEyebrow?: string | null;
-  whatWeAreBody?: RichText | null;
-  missionEyebrow?: string | null;
-  missionStatement?: string | null;
-  storyEyebrow?: string | null;
-  storyHeadline?: Headline | null;
-  storyBeats?: string[] | null;
-  teamEyebrow?: string | null;
-  teamHeadline?: string | null;
-  teamSticker?: string | null;
-  teamIntro?: RichText | null;
-  ctaEyebrow?: string | null;
-  ctaHeadline?: Headline | null;
-  ctaBody?: RichText | null;
-  ctaButtons?: Cta | null;
+  heroHeadline?: Headline | null;
+  heroLead?: Headline | null;
+  heroIntro?: RichText | null;
+  heroCta?: Cta | null;
+
+  originHeadline?: Headline | null;
+  originLines?: { _key: string; text: Headline; aside?: string | null }[] | null;
+  originBody?: string | null;
+  originClosing?: string | null;
+
+  servicesHeadline?: Headline | null;
+  servicesIntro?: string | null;
+  services?: { title: string; description: string; href?: string | null }[] | null;
+
+  founderName?: string | null;
+  founderRole?: string | null;
+  founderBio?: RichText | null;
+  founderImage?: SanityImage | null;
+  founderQuote?: Headline | null;
+  founderQuoteBy?: string | null;
+  founderNote?: RichText | null;
+  founderEventImage?: SanityImage | null;
+
+  talkHeadline?: Headline | null;
+  talkBody?: RichText | null;
+  talkButtons?: Cta | null;
+  talkContacts?: { title: string; body: RichText }[] | null;
+
   seo?: Seo | null;
-  team: Person[];
 };
 
 export type FaqGroup = {

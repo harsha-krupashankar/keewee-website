@@ -159,24 +159,35 @@ export const HOME_PAGE_QUERY = defineQuery(/* groq */ `
 
 export const ABOUT_PAGE_QUERY = defineQuery(/* groq */ `
   *[_type == "aboutPage"][0]{
-    hero ${HERO},
-    whatWeAreEyebrow,
-    whatWeAreBody,
-    missionEyebrow,
-    missionStatement,
-    storyEyebrow,
-    storyHeadline,
-    storyBeats,
-    teamEyebrow,
-    teamHeadline,
-    teamSticker,
-    teamIntro,
-    ctaEyebrow,
-    ctaHeadline,
-    ctaBody,
-    ctaButtons ${CTA},
-    seo ${SEO},
-    "team": *[_type == "person" && onTeamPage == true] | order(order asc, name asc) ${PERSON}
+    heroHeadline,
+    heroLead,
+    heroIntro,
+    heroCta ${CTA},
+
+    originHeadline,
+    originLines[] { _key, text, aside },
+    originBody,
+    originClosing,
+
+    servicesHeadline,
+    servicesIntro,
+    services[] { title, description, "href": servicePage->slug.current },
+
+    founderName,
+    founderRole,
+    founderBio,
+    founderImage ${IMAGE},
+    founderQuote,
+    founderQuoteBy,
+    founderNote,
+    founderEventImage ${IMAGE},
+
+    talkHeadline,
+    talkBody,
+    talkButtons ${CTA},
+    talkContacts[] { title, body },
+
+    seo ${SEO}
   }
 `);
 

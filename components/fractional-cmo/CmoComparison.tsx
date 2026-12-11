@@ -1,7 +1,7 @@
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import type { FractionalCmoPage } from "@/sanity/lib/types";
-import SectionHeading from "./SectionHeading";
+import SectionHeading from "@/components/SectionHeading";
 
 /** A three-column table; on phones each row stacks and repeats its column headings. */
 export default function CmoComparison({ page }: { page: FractionalCmoPage }) {
