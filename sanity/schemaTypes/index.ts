@@ -45,6 +45,7 @@ import { aboutPage } from "./pages/aboutPage";
 import { checklistsPage } from "./pages/checklistsPage";
 import { blogIndexPage } from "./pages/blogIndexPage";
 import { faqPage } from "./pages/faqPage";
+import { fractionalCmoPage } from "./pages/fractionalCmoPage";
 import { freeAuditPage } from "./pages/freeAuditPage";
 import { homePage } from "./pages/homePage";
 import { linksPage } from "./pages/linksPage";
@@ -73,6 +74,7 @@ export const SINGLETON_TYPES = [
   "notFoundPage",
   "referralPage",
   "checklistsPage",
+  "fractionalCmoPage",
 ] as const;
 
 export type SingletonType = (typeof SINGLETON_TYPES)[number];
@@ -125,6 +127,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   notFoundPage,
   referralPage,
   checklistsPage,
+  fractionalCmoPage,
 
   // Collections.
   post,

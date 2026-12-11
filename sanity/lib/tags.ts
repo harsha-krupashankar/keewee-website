@@ -27,6 +27,7 @@ export const TAG = {
   notFoundPage: "notFoundPage",
   referralPage: "referralPage",
   checklistsPage: "checklistsPage",
+  fractionalCmoPage: "fractionalCmoPage",
 } as const;
 
 export type Tag = (typeof TAG)[keyof typeof TAG];

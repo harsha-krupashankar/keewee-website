@@ -58,6 +58,12 @@ export const structure: StructureResolver = (S) =>
         .id("checklistsPage")
         .child(S.document().schemaType("checklistsPage").documentId("checklistsPage")),
       S.listItem()
+        .title("Fractional CMO page")
+        .id("fractionalCmoPage")
+        .child(
+          S.document().schemaType("fractionalCmoPage").documentId("fractionalCmoPage")
+        ),
+      S.listItem()
         .title("Referral program page")
         .id("referralPage")
         .child(S.document().schemaType("referralPage").documentId("referralPage")),

@@ -595,6 +595,57 @@ export type ServicePage = {
   seo?: Seo | null;
 };
 
+export type FractionalCmoPage = {
+  heroHeadline: Headline;
+  heroLead?: string | null;
+  heroIntro?: RichText | null;
+  heroCta?: Cta | null;
+  heroImage?: SanityImage | null;
+  heroSticker?: string | null;
+  heroPlan?: {
+    title?: string | null;
+    items?: { label: string; done?: boolean | null }[] | null;
+  } | null;
+  heroChartTitle?: string | null;
+
+  whatHeadline?: Headline | null;
+  whatBody?: RichText | null;
+  whatImage?: SanityImage | null;
+
+  signsHeadline?: Headline | null;
+  signsIntro?: string | null;
+  signs?: { _key: string; text: Headline; tag?: string | null }[] | null;
+  signsClosing?: string | null;
+
+  dutiesHeadline?: Headline | null;
+  dutiesIntro?: string | null;
+  duties?: TitledCard[] | null;
+
+  stepsHeadline?: Headline | null;
+  steps?: TitledCard[] | null;
+
+  compareHeadline?: Headline | null;
+  compareIntro?: string | null;
+  compareFractionalLabel?: string | null;
+  compareFullTimeLabel?: string | null;
+  compareRows?: { label: string; fractional: string; fullTime: string }[] | null;
+
+  founderHeadline?: Headline | null;
+  founderRole?: string | null;
+  founderBio?: RichText | null;
+  founderNote?: RichText | null;
+  founderImage?: SanityImage | null;
+
+  faqHeadline?: Headline | null;
+  faqItems?: FaqItem[] | null;
+
+  ctaHeadline?: Headline | null;
+  ctaBody?: RichText | null;
+  ctaButtons?: Cta | null;
+
+  seo?: Seo | null;
+};
+
 // --- AI discovery ---------------------------------------------------------
 
 export type DiscoveryPageType =
@@ -606,7 +657,8 @@ export type DiscoveryPageType =
   | "freeAuditPage"
   | "newsletterPage"
   | "promptLibraryPage"
-  | "checklistsPage";
+  | "checklistsPage"
+  | "fractionalCmoPage";
 
 export type Discovery = {
   settings?: {

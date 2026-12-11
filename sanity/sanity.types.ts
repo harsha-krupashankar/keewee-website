@@ -198,6 +198,122 @@ export type PostBody = Array<
     }
 >;
 
+export type FractionalCmoPage = {
+  _id: string;
+  _type: "fractionalCmoPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  heroHeadline: Headline;
+  heroLead?: string;
+  heroIntro?: RichText;
+  heroCta?: Cta;
+  heroImage?: Figure;
+  heroSticker?: string;
+  heroPlan?: {
+    title?: string;
+    items?: Array<{
+      label: string;
+      done?: boolean;
+      _type: "planItem";
+      _key: string;
+    }>;
+  };
+  heroChartTitle?: string;
+  whatHeadline?: Headline;
+  whatBody?: RichText;
+  whatImage?: Figure;
+  signsHeadline?: Headline;
+  signsIntro?: string;
+  signs?: Array<{
+    text: Headline;
+    tag?: string;
+    _type: "sign";
+    _key: string;
+  }>;
+  signsClosing?: string;
+  dutiesHeadline?: Headline;
+  dutiesIntro?: string;
+  duties?: Array<
+    {
+      _key: string;
+    } & TitledCard
+  >;
+  stepsHeadline?: Headline;
+  steps?: Array<
+    {
+      _key: string;
+    } & TitledCard
+  >;
+  compareHeadline?: Headline;
+  compareIntro?: string;
+  compareFractionalLabel?: string;
+  compareFullTimeLabel?: string;
+  compareRows?: Array<{
+    label: string;
+    fractional: string;
+    fullTime: string;
+    _type: "compareRow";
+    _key: string;
+  }>;
+  founderHeadline?: Headline;
+  founderRole?: string;
+  founderBio?: RichText;
+  founderNote?: RichText;
+  founderImage?: Figure;
+  faqHeadline?: Headline;
+  faqItems?: Array<
+    {
+      _key: string;
+    } & FaqItem
+  >;
+  ctaHeadline?: Headline;
+  ctaBody?: RichText;
+  ctaButtons?: Cta;
+  seo?: Seo;
+};
+
+export type Cta = {
+  _type: "cta";
+  primary?: Link;
+  secondary?: Link;
+};
+
+export type RichText = Array<{
+  children?: Array<{
+    marks?: Array<string>;
+    text?: string;
+    _type: "span";
+    _key: string;
+  }>;
+  style?: "normal" | "h3" | "h4" | "blockquote";
+  listItem?: "bullet" | "number";
+  markDefs?: Array<{
+    href: string;
+    openInNewTab?: boolean;
+    _type: "link";
+    _key: string;
+  }>;
+  level?: number;
+  _type: "block";
+  _key: string;
+}>;
+
+export type Headline = Array<{
+  children?: Array<{
+    marks?: Array<string>;
+    text?: string;
+    _type: "span";
+    _key: string;
+  }>;
+  style?: "normal";
+  listItem?: never;
+  markDefs?: null;
+  level?: number;
+  _type: "block";
+  _key: string;
+}>;
+
 export type ChecklistsPage = {
   _id: string;
   _type: "checklistsPage";
@@ -246,41 +362,6 @@ export type Link = {
   href: string;
   openInNewTab?: boolean;
 };
-
-export type RichText = Array<{
-  children?: Array<{
-    marks?: Array<string>;
-    text?: string;
-    _type: "span";
-    _key: string;
-  }>;
-  style?: "normal" | "h3" | "h4" | "blockquote";
-  listItem?: "bullet" | "number";
-  markDefs?: Array<{
-    href: string;
-    openInNewTab?: boolean;
-    _type: "link";
-    _key: string;
-  }>;
-  level?: number;
-  _type: "block";
-  _key: string;
-}>;
-
-export type Headline = Array<{
-  children?: Array<{
-    marks?: Array<string>;
-    text?: string;
-    _type: "span";
-    _key: string;
-  }>;
-  style?: "normal";
-  listItem?: never;
-  markDefs?: null;
-  level?: number;
-  _type: "block";
-  _key: string;
-}>;
 
 export type ReferralPage = {
   _id: string;
@@ -582,12 +663,6 @@ export type FaqPage = {
   ctaBody?: RichText;
   ctaButtons?: Cta;
   seo?: Seo;
-};
-
-export type Cta = {
-  _type: "cta";
-  primary?: Link;
-  secondary?: Link;
 };
 
 export type BlogIndexPage = {
@@ -1113,10 +1188,12 @@ export type AllSanitySchemaTypes =
   | Figure
   | Category
   | PostBody
-  | ChecklistsPage
-  | Link
+  | FractionalCmoPage
+  | Cta
   | RichText
   | Headline
+  | ChecklistsPage
+  | Link
   | ReferralPage
   | NotFoundPage
   | LinksPage
@@ -1127,7 +1204,6 @@ export type AllSanitySchemaTypes =
   | SectionHeader
   | FreeAuditPage
   | FaqPage
-  | Cta
   | BlogIndexPage
   | AboutPage
   | HomePage
@@ -2027,6 +2103,140 @@ export type CHECKLISTS_PAGE_QUERY_RESULT = {
 } | null;
 
 // Source: sanity/lib/queries.ts
+// Variable: FRACTIONAL_CMO_PAGE_QUERY
+// Query: *[_type == "fractionalCmoPage"][0]{    heroHeadline,    heroLead,    heroIntro,    heroCta { primary { label, href, openInNewTab }, secondary { label, href, openInNewTab } },    heroImage {  ...,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions},    heroSticker,    heroPlan { title, items[] { label, done } },    heroChartTitle,    whatHeadline,    whatBody,    whatImage {  ...,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions},    signsHeadline,    signsIntro,    signs[] { _key, text, tag },    signsClosing,    dutiesHeadline,    dutiesIntro,    duties[] { title, description, tag },    stepsHeadline,    steps[] { title, description, tag },    compareHeadline,    compareIntro,    compareFractionalLabel,    compareFullTimeLabel,    compareRows[] { label, fractional, fullTime },    founderHeadline,    founderRole,    founderBio,    founderNote,    founderImage {  ...,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions},    faqHeadline,    faqItems[] { question, answer },    ctaHeadline,    ctaBody,    ctaButtons { primary { label, href, openInNewTab }, secondary { label, href, openInNewTab } },    seo { title, description, noIndex, image {  ...,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions} }  }
+export type FRACTIONAL_CMO_PAGE_QUERY_RESULT = {
+  heroHeadline: Headline;
+  heroLead: string | null;
+  heroIntro: RichText | null;
+  heroCta: {
+    primary: {
+      label: string;
+      href: string;
+      openInNewTab: boolean | null;
+    } | null;
+    secondary: {
+      label: string;
+      href: string;
+      openInNewTab: boolean | null;
+    } | null;
+  } | null;
+  heroImage: {
+    _type: "figure";
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    caption?: string;
+    lqip: string | null;
+    dimensions: SanityImageDimensions | null;
+  } | null;
+  heroSticker: string | null;
+  heroPlan: {
+    title: string | null;
+    items: Array<{
+      label: string;
+      done: boolean | null;
+    }> | null;
+  } | null;
+  heroChartTitle: string | null;
+  whatHeadline: Headline | null;
+  whatBody: RichText | null;
+  whatImage: {
+    _type: "figure";
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    caption?: string;
+    lqip: string | null;
+    dimensions: SanityImageDimensions | null;
+  } | null;
+  signsHeadline: Headline | null;
+  signsIntro: string | null;
+  signs: Array<{
+    _key: string;
+    text: Headline;
+    tag: string | null;
+  }> | null;
+  signsClosing: string | null;
+  dutiesHeadline: Headline | null;
+  dutiesIntro: string | null;
+  duties: Array<{
+    title: string;
+    description: string;
+    tag: string | null;
+  }> | null;
+  stepsHeadline: Headline | null;
+  steps: Array<{
+    title: string;
+    description: string;
+    tag: string | null;
+  }> | null;
+  compareHeadline: Headline | null;
+  compareIntro: string | null;
+  compareFractionalLabel: string | null;
+  compareFullTimeLabel: string | null;
+  compareRows: Array<{
+    label: string;
+    fractional: string;
+    fullTime: string;
+  }> | null;
+  founderHeadline: Headline | null;
+  founderRole: string | null;
+  founderBio: RichText | null;
+  founderNote: RichText | null;
+  founderImage: {
+    _type: "figure";
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    caption?: string;
+    lqip: string | null;
+    dimensions: SanityImageDimensions | null;
+  } | null;
+  faqHeadline: Headline | null;
+  faqItems: Array<{
+    question: string;
+    answer: RichText;
+  }> | null;
+  ctaHeadline: Headline | null;
+  ctaBody: RichText | null;
+  ctaButtons: {
+    primary: {
+      label: string;
+      href: string;
+      openInNewTab: boolean | null;
+    } | null;
+    secondary: {
+      label: string;
+      href: string;
+      openInNewTab: boolean | null;
+    } | null;
+  } | null;
+  seo: {
+    title: string | null;
+    description: string | null;
+    noIndex: boolean | null;
+    image: {
+      _type: "figure";
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt: string;
+      caption?: string;
+      lqip: string | null;
+      dimensions: SanityImageDimensions | null;
+    } | null;
+  } | null;
+} | null;
+
+// Source: sanity/lib/queries.ts
 // Variable: PROMPT_LIBRARY_PAGE_QUERY
 // Query: *[_type == "promptLibraryPage"][0]{    heroBadge,    heroStickerA,    heroStickerB,    heroHeadline,    heroIntro,    heroCta { label, href, openInNewTab },    heroBadges,    whyLabel,    whyHeadline,    whyBody,    aiLabel,    aiHeadline,    aiIntro,    aiPlatforms[] { title, description, tag },    warningHeadline,    warningBody,    categories[] {      name,      tagline,      prompts[] {        title,        bestTool,        useCase,        promptText,        tip      }    },    ctaLabel,    ctaHeadline,    ctaBody,    ctaButton { label, href, openInNewTab },    seo { title, description, noIndex, image {  ...,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions} }  }
 export type PROMPT_LIBRARY_PAGE_QUERY_RESULT = {
@@ -2408,7 +2618,7 @@ export type SERVICE_PAGE_QUERY_RESULT = {
 
 // Source: sanity/lib/queries.ts
 // Variable: DISCOVERY_QUERY
-// Query: {  "settings": *[_type == "siteSettings"][0]{    title,    contactEmail,    socialLinks[] { platform, href },    defaultSeo { title, description },    aiDiscovery { summary, pagesHeading, servicesHeading, postsHeading, faqHeading }  },  "pages": *[_type in [    "homePage", "aboutPage", "servicesPage", "blogIndexPage", "faqPage",    "freeAuditPage", "newsletterPage", "promptLibraryPage", "checklistsPage"  ] && seo.noIndex != true]{    _type,    "title": seo.title,    "description": seo.description  },  "services": *[_type == "servicePage" && defined(slug.current) && seo.noIndex != true]    | order(category asc){      category,      "slug": slug.current,      heroSub,      "description": seo.description,      offerings[] { title }    },  "posts": *[_type == "post" && defined(slug.current) && count(body) > 0 && seo.noIndex != true]    | order(publishedAt desc){      title,      "slug": slug.current,      dek,      publishedAt,      _updatedAt,      "author": author->name,      "category": category->title    },  "faqs": [    ...*[_type == "homePage"][0].faqItems[] { question, answer },    ...(*[_type == "faqGroup"] | order(order asc, title asc))[].items[] { question, answer }  ]}
+// Query: {  "settings": *[_type == "siteSettings"][0]{    title,    contactEmail,    socialLinks[] { platform, href },    defaultSeo { title, description },    aiDiscovery { summary, pagesHeading, servicesHeading, postsHeading, faqHeading }  },  "pages": *[_type in [    "homePage", "aboutPage", "servicesPage", "blogIndexPage", "faqPage",    "freeAuditPage", "newsletterPage", "promptLibraryPage", "checklistsPage",    "fractionalCmoPage"  ] && seo.noIndex != true]{    _type,    "title": seo.title,    "description": seo.description  },  "services": *[_type == "servicePage" && defined(slug.current) && seo.noIndex != true]    | order(category asc){      category,      "slug": slug.current,      heroSub,      "description": seo.description,      offerings[] { title }    },  "posts": *[_type == "post" && defined(slug.current) && count(body) > 0 && seo.noIndex != true]    | order(publishedAt desc){      title,      "slug": slug.current,      dek,      publishedAt,      _updatedAt,      "author": author->name,      "category": category->title    },  "faqs": [    ...*[_type == "homePage"][0].faqItems[] { question, answer },    ...(*[_type == "faqGroup"] | order(order asc, title asc))[].items[] { question, answer }  ]}
 export type DISCOVERY_QUERY_RESULT = {
   settings: {
     title: string;
@@ -2447,6 +2657,11 @@ export type DISCOVERY_QUERY_RESULT = {
       }
     | {
         _type: "faqPage";
+        title: string | null;
+        description: string | null;
+      }
+    | {
+        _type: "fractionalCmoPage";
         title: string | null;
         description: string | null;
       }
@@ -2644,13 +2859,14 @@ declare module "@sanity/client" {
     '\n  *[_type == "linksPage"][0]{\n    cta { label, href, openInNewTab },\n\n    feedTiles[] {\n      _key,\n      image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n      href\n    },\n\n    footerLinks[] { label, href, openInNewTab },\n    footerNote,\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} }\n  }\n': LINKS_PAGE_QUERY_RESULT;
     '\n  *[_type == "servicesPage"][0]{\n    hero { badge, headline, intro, cta { label, href, openInNewTab }, sticker },\n    heroSecondaryCta { label, href, openInNewTab },\n    categories[] {\n      name,\n      headline,\n      intro,\n      layout,\n      featureSticker,\n      items[] { title, description, tag }\n    },\n    auditHeadline,\n    auditBody,\n    auditButton { label, href, openInNewTab },\n    quoteEyebrow,\n    quoteHeadline,\n    quoteIntro,\n    quoteGoalsLabel,\n    quoteGoals,\n    quoteServicesLabel,\n    quoteServiceGroups[] { title, options },\n    quoteMessagePlaceholder,\n    quoteButtonLabel,\n    quoteNote,\n    quoteSuccessSticker,\n    quoteSuccessText,\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} }\n  }\n': SERVICES_PAGE_QUERY_RESULT;
     '\n  *[_type == "checklistsPage"][0]{\n    heroHeadline,\n    heroIntro,\n    heroFan { backLeft, backRight, frontTitle, frontChecks, frontMeta },\n\n    emailLabel,\n    emailPlaceholder,\n    heroButton,\n    formNote,\n    submittingLabel,\n    successText,\n    errorText,\n    throttledText,\n\n    packHeadline,\n    packIntro,\n    checklists[] {\n      name,\n      covers,\n      previewChecks[] { title, detail },\n      "pdfUrl": pdf.asset->url\n    },\n    defaultOpen,\n    previewSuffix,\n    restNote,\n    lockedText,\n    unlockButton,\n    downloadButton,\n\n    ctaHeadline,\n    ctaBody,\n    ctaButton { label, href, openInNewTab },\n\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} }\n  }\n': CHECKLISTS_PAGE_QUERY_RESULT;
+    '\n  *[_type == "fractionalCmoPage"][0]{\n    heroHeadline,\n    heroLead,\n    heroIntro,\n    heroCta { primary { label, href, openInNewTab }, secondary { label, href, openInNewTab } },\n    heroImage {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n    heroSticker,\n    heroPlan { title, items[] { label, done } },\n    heroChartTitle,\n\n    whatHeadline,\n    whatBody,\n    whatImage {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n\n    signsHeadline,\n    signsIntro,\n    signs[] { _key, text, tag },\n    signsClosing,\n\n    dutiesHeadline,\n    dutiesIntro,\n    duties[] { title, description, tag },\n\n    stepsHeadline,\n    steps[] { title, description, tag },\n\n    compareHeadline,\n    compareIntro,\n    compareFractionalLabel,\n    compareFullTimeLabel,\n    compareRows[] { label, fractional, fullTime },\n\n    founderHeadline,\n    founderRole,\n    founderBio,\n    founderNote,\n    founderImage {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n\n    faqHeadline,\n    faqItems[] { question, answer },\n\n    ctaHeadline,\n    ctaBody,\n    ctaButtons { primary { label, href, openInNewTab }, secondary { label, href, openInNewTab } },\n\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} }\n  }\n': FRACTIONAL_CMO_PAGE_QUERY_RESULT;
     '\n  *[_type == "promptLibraryPage"][0]{\n    heroBadge,\n    heroStickerA,\n    heroStickerB,\n    heroHeadline,\n    heroIntro,\n    heroCta { label, href, openInNewTab },\n    heroBadges,\n\n    whyLabel,\n    whyHeadline,\n    whyBody,\n\n    aiLabel,\n    aiHeadline,\n    aiIntro,\n    aiPlatforms[] { title, description, tag },\n\n    warningHeadline,\n    warningBody,\n\n    categories[] {\n      name,\n      tagline,\n      prompts[] {\n        title,\n        bestTool,\n        useCase,\n        promptText,\n        tip\n      }\n    },\n\n    ctaLabel,\n    ctaHeadline,\n    ctaBody,\n    ctaButton { label, href, openInNewTab },\n\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} }\n  }\n': PROMPT_LIBRARY_PAGE_QUERY_RESULT;
     '\n  *[_type == "blogIndexPage"][0]{\n    hero { badge, headline, intro, cta { label, href, openInNewTab }, sticker },\n    topReadsHeader { eyebrow, headline, sticker, intro },\n    archiveHeader { eyebrow, headline, sticker, intro },\n    newsletterHeadline,\n    newsletterBody,\n    newsletterCta { label, href, openInNewTab },\n    ctaHeadline,\n    ctaBody,\n    ctaButtons { primary { label, href, openInNewTab }, secondary { label, href, openInNewTab } },\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} },\n    "topReads": *[_type == "post" && featured == true && defined(slug.current)]\n      | order(publishedAt desc)[0...3] {\n  _id,\n  title,\n  "slug": slug.current,\n  dek,\n  publishedAt,\n  "readTime": coalesce(\n    readTime,\n    math::max([1, round(length(pt::text(body)) / 5 / 220)])\n  ),\n  heroImage {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n  category-> { _id, title, "slug": slug.current }\n},\n    "posts": *[_type == "post" && defined(slug.current)]\n      | order(publishedAt desc) {\n  _id,\n  title,\n  "slug": slug.current,\n  dek,\n  publishedAt,\n  "readTime": coalesce(\n    readTime,\n    math::max([1, round(length(pt::text(body)) / 5 / 220)])\n  ),\n  heroImage {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n  category-> { _id, title, "slug": slug.current }\n},\n    "categories": *[_type == "category"] | order(order asc, title asc) { _id, title, "slug": slug.current }\n  }\n': BLOG_INDEX_QUERY_RESULT;
     '\n  *[_type == "post" && defined(slug.current)]{ "slug": slug.current, "updatedAt": _updatedAt }\n': POST_SLUGS_QUERY_RESULT;
     '\n  *[_type == "post" && slug.current == $slug][0]{\n    _id,\n    _updatedAt,\n    title,\n    "slug": slug.current,\n    dek,\n    publishedAt,\n    "readTime": coalesce(\n      readTime,\n      math::max([1, round(length(pt::text(body)) / 5 / 220)])\n    ),\n    heroImage {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n    category-> { _id, title, "slug": slug.current },\n    author-> {\n  _id,\n  name,\n  role,\n  initials,\n  photo {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n  bio,\n  funFact\n},\n    body[]{\n      ...,\n      _type == "figure" => { ..., "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n    },\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} },\n    "related": select(\n      count(related) > 0 => related[]-> {\n  _id,\n  title,\n  "slug": slug.current,\n  dek,\n  publishedAt,\n  "readTime": coalesce(\n    readTime,\n    math::max([1, round(length(pt::text(body)) / 5 / 220)])\n  ),\n  heroImage {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n  category-> { _id, title, "slug": slug.current }\n},\n      *[_type == "post" && slug.current != $slug && category._ref == ^.category._ref]\n        | order(publishedAt desc)[0...3] {\n  _id,\n  title,\n  "slug": slug.current,\n  dek,\n  publishedAt,\n  "readTime": coalesce(\n    readTime,\n    math::max([1, round(length(pt::text(body)) / 5 / 220)])\n  ),\n  heroImage {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n  category-> { _id, title, "slug": slug.current }\n}\n    )\n  }\n': POST_QUERY_RESULT;
     '\n  *[_type == "servicePage" && defined(slug.current)]{ "slug": slug.current, "updatedAt": _updatedAt }\n': SERVICE_SLUGS_QUERY_RESULT;
     '\n  *[_type == "servicePage" && slug.current == $slug][0]{\n    _id,\n    category,\n    "slug": slug.current,\n    heroHeadline,\n    heroSub,\n    problemHeadline,\n    problemBody,\n    offerings[] { title, description, tag },\n    differently,\n    testimonial,\n    faq[] { question, answer },\n    quoteHeadline,\n    serviceScope,\n    serviceCheckboxes,\n    talkHeadline,\n    talkBody,\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} }\n  }\n': SERVICE_PAGE_QUERY_RESULT;
-    '{\n  "settings": *[_type == "siteSettings"][0]{\n    title,\n    contactEmail,\n    socialLinks[] { platform, href },\n    defaultSeo { title, description },\n    aiDiscovery { summary, pagesHeading, servicesHeading, postsHeading, faqHeading }\n  },\n  "pages": *[_type in [\n    "homePage", "aboutPage", "servicesPage", "blogIndexPage", "faqPage",\n    "freeAuditPage", "newsletterPage", "promptLibraryPage", "checklistsPage"\n  ] && seo.noIndex != true]{\n    _type,\n    "title": seo.title,\n    "description": seo.description\n  },\n  "services": *[_type == "servicePage" && defined(slug.current) && seo.noIndex != true]\n    | order(category asc){\n      category,\n      "slug": slug.current,\n      heroSub,\n      "description": seo.description,\n      offerings[] { title }\n    },\n  "posts": *[_type == "post" && defined(slug.current) && count(body) > 0 && seo.noIndex != true]\n    | order(publishedAt desc){\n      title,\n      "slug": slug.current,\n      dek,\n      publishedAt,\n      _updatedAt,\n      "author": author->name,\n      "category": category->title\n    },\n  "faqs": [\n    ...*[_type == "homePage"][0].faqItems[] { question, answer },\n    ...(*[_type == "faqGroup"] | order(order asc, title asc))[].items[] { question, answer }\n  ]\n}': DISCOVERY_QUERY_RESULT;
+    '{\n  "settings": *[_type == "siteSettings"][0]{\n    title,\n    contactEmail,\n    socialLinks[] { platform, href },\n    defaultSeo { title, description },\n    aiDiscovery { summary, pagesHeading, servicesHeading, postsHeading, faqHeading }\n  },\n  "pages": *[_type in [\n    "homePage", "aboutPage", "servicesPage", "blogIndexPage", "faqPage",\n    "freeAuditPage", "newsletterPage", "promptLibraryPage", "checklistsPage",\n    "fractionalCmoPage"\n  ] && seo.noIndex != true]{\n    _type,\n    "title": seo.title,\n    "description": seo.description\n  },\n  "services": *[_type == "servicePage" && defined(slug.current) && seo.noIndex != true]\n    | order(category asc){\n      category,\n      "slug": slug.current,\n      heroSub,\n      "description": seo.description,\n      offerings[] { title }\n    },\n  "posts": *[_type == "post" && defined(slug.current) && count(body) > 0 && seo.noIndex != true]\n    | order(publishedAt desc){\n      title,\n      "slug": slug.current,\n      dek,\n      publishedAt,\n      _updatedAt,\n      "author": author->name,\n      "category": category->title\n    },\n  "faqs": [\n    ...*[_type == "homePage"][0].faqItems[] { question, answer },\n    ...(*[_type == "faqGroup"] | order(order asc, title asc))[].items[] { question, answer }\n  ]\n}': DISCOVERY_QUERY_RESULT;
     '{\n  "services": *[_type == "servicePage" && defined(slug.current) && seo.noIndex != true]\n    | order(category asc){\n      category,\n      "slug": slug.current,\n      heroSub,\n      problemHeadline,\n      problemBody,\n      offerings[] { title, description, tag },\n      differently,\n      faq[] { question, answer }\n    },\n  "posts": *[_type == "post" && defined(slug.current) && count(body) > 0 && seo.noIndex != true]\n    | order(publishedAt desc){\n      title,\n      "slug": slug.current,\n      dek,\n      publishedAt,\n      "author": author->name,\n      body\n    }\n}': LLMS_FULL_QUERY_RESULT;
     '\n  *[_type == "legalDoc" && defined(slug.current)] | order(order asc){ "slug": slug.current, "updatedAt": _updatedAt }\n': LEGAL_SLUGS_QUERY_RESULT;
     '\n  *[_type == "legalDoc" && defined(slug.current)] | order(order asc){\n    _id,\n    title,\n    "slug": slug.current,\n    label,\n    intro,\n    updatedAt\n  }\n': LEGAL_DOCS_QUERY_RESULT;

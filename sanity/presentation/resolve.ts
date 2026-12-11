@@ -21,6 +21,7 @@ export const resolve: PresentationPluginOptions["resolve"] = {
     { route: "/prompt-library", filter: `_type == "promptLibraryPage"` },
     { route: "/links", filter: `_type == "linksPage"` },
     { route: "/checklists", filter: `_type == "checklistsPage"` },
+    { route: "/fractional-cmo", filter: `_type == "fractionalCmoPage"` },
     { route: "/referral-program", filter: `_type == "referralPage"` },
     { route: "/referral-program/thank-you", filter: `_type == "referralPage"` },
     // Any unmatched path renders the 404; this one is just a stable preview URL.
@@ -81,6 +82,12 @@ export const resolve: PresentationPluginOptions["resolve"] = {
     checklistsPage: defineLocations({
       select: {},
       resolve: () => ({ locations: [{ title: "Checklists", href: "/checklists" }] }),
+    }),
+    fractionalCmoPage: defineLocations({
+      select: {},
+      resolve: () => ({
+        locations: [{ title: "Fractional CMO", href: "/fractional-cmo" }],
+      }),
     }),
     referralPage: defineLocations({
       select: {},

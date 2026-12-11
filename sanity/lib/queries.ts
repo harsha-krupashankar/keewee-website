@@ -410,6 +410,56 @@ export const CHECKLISTS_PAGE_QUERY = defineQuery(/* groq */ `
   }
 `);
 
+export const FRACTIONAL_CMO_PAGE_QUERY = defineQuery(/* groq */ `
+  *[_type == "fractionalCmoPage"][0]{
+    heroHeadline,
+    heroLead,
+    heroIntro,
+    heroCta ${CTA},
+    heroImage ${IMAGE},
+    heroSticker,
+    heroPlan { title, items[] { label, done } },
+    heroChartTitle,
+
+    whatHeadline,
+    whatBody,
+    whatImage ${IMAGE},
+
+    signsHeadline,
+    signsIntro,
+    signs[] { _key, text, tag },
+    signsClosing,
+
+    dutiesHeadline,
+    dutiesIntro,
+    duties[] ${CARD},
+
+    stepsHeadline,
+    steps[] ${CARD},
+
+    compareHeadline,
+    compareIntro,
+    compareFractionalLabel,
+    compareFullTimeLabel,
+    compareRows[] { label, fractional, fullTime },
+
+    founderHeadline,
+    founderRole,
+    founderBio,
+    founderNote,
+    founderImage ${IMAGE},
+
+    faqHeadline,
+    faqItems[] ${FAQ_ITEM},
+
+    ctaHeadline,
+    ctaBody,
+    ctaButtons ${CTA},
+
+    seo ${SEO}
+  }
+`);
+
 export const PROMPT_LIBRARY_PAGE_QUERY = defineQuery(/* groq */ `
   *[_type == "promptLibraryPage"][0]{
     heroBadge,
@@ -559,7 +609,8 @@ export const DISCOVERY_QUERY = defineQuery(/* groq */ `{
   },
   "pages": *[_type in [
     "homePage", "aboutPage", "servicesPage", "blogIndexPage", "faqPage",
-    "freeAuditPage", "newsletterPage", "promptLibraryPage", "checklistsPage"
+    "freeAuditPage", "newsletterPage", "promptLibraryPage", "checklistsPage",
+    "fractionalCmoPage"
   ] && seo.noIndex != true]{
     _type,
     "title": seo.title,
