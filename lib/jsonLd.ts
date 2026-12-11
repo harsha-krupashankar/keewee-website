@@ -4,6 +4,7 @@ import { urlFor } from "@/sanity/lib/image";
 import type {
   BlogIndexPage,
   FaqItem,
+  FractionalCmoPage,
   HomePage,
   Post,
   ServicePage,
@@ -201,6 +202,36 @@ export function service(doc: ServicePage) {
           itemListElement: doc.offerings.map((o) => ({
             "@type": "Offer",
             itemOffered: { "@type": "Service", name: o.title, description: o.description },
+          })),
+        }
+      : undefined,
+  };
+}
+
+/** The /fractional-cmo offer, with each responsibility as a catalog entry. */
+export function fractionalCmoService(page: FractionalCmoPage) {
+  const url = `${SITE_URL}/fractional-cmo`;
+  const name = richTextToPlainText(page.heroHeadline);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    url,
+    name,
+    serviceType: page.compareFractionalLabel ?? name,
+    description: page.seo?.description?.trim() || page.heroLead || undefined,
+    provider: ref(ORGANIZATION_ID),
+    hasOfferCatalog: page.duties?.length
+      ? {
+          "@type": "OfferCatalog",
+          name,
+          itemListElement: page.duties.map((duty) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: duty.title,
+              description: duty.description,
+            },
           })),
         }
       : undefined,

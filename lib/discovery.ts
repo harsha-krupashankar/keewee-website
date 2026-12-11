@@ -15,6 +15,7 @@ export const PAGE_PATHS: Record<DiscoveryPageType, string> = {
   homePage: "/",
   aboutPage: "/about",
   servicesPage: "/services",
+  fractionalCmoPage: "/fractional-cmo",
   blogIndexPage: "/blogs",
   faqPage: "/faq",
   freeAuditPage: "/free-audit",

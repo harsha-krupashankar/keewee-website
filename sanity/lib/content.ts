@@ -148,6 +148,14 @@ export async function getChecklistsPage(opts: FetchOptions) {
   });
 }
 
+export async function getFractionalCmoPage(opts: FetchOptions) {
+  "use cache";
+  return run<T.FractionalCmoPage>(opts, {
+    query: Q.FRACTIONAL_CMO_PAGE_QUERY,
+    tags: [TAG.fractionalCmoPage],
+  });
+}
+
 export async function getReferralPage(opts: FetchOptions) {
   "use cache";
   return run<T.ReferralPage>(opts, {
@@ -230,6 +238,7 @@ export async function getDiscovery() {
         TAG.newsletterPage,
         TAG.promptLibraryPage,
         TAG.checklistsPage,
+        TAG.fractionalCmoPage,
         TAG.servicePage,
         TAG.post,
         TAG.person,
