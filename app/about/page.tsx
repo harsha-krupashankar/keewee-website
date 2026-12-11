@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import DarkCtaSection from "@/components/DarkCtaSection";
 import PerspectiveGate from "@/components/PerspectiveGate";
 import SiteShell from "@/components/SiteShell";
-import AboutFoundingStory from "@/components/about/AboutFoundingStory";
+import AboutFounder from "@/components/about/AboutFounder";
 import AboutHero from "@/components/about/AboutHero";
-import AboutTeam from "@/components/about/AboutTeam";
-import AboutWhatWeAre from "@/components/about/AboutWhatWeAre";
+import AboutOrigin from "@/components/about/AboutOrigin";
+import AboutServices from "@/components/about/AboutServices";
+import AboutTalk from "@/components/about/AboutTalk";
 import { metadataFrom } from "@/lib/metadata";
 import { getAboutPage, getSiteSettings } from "@/sanity/lib/content";
 import { PUBLISHED, type FetchOptions } from "@/sanity/lib/live";
@@ -30,17 +30,11 @@ async function Content({ opts }: { opts: FetchOptions }) {
 
   return (
     <SiteShell opts={opts}>
-      <AboutHero hero={page.hero} />
-      <AboutWhatWeAre page={page} />
-      <AboutFoundingStory page={page} />
-      {/* <AboutTeam page={page} /> */}
-      <DarkCtaSection
-        eyebrow={page.ctaEyebrow}
-        headline={page.ctaHeadline}
-        body={page.ctaBody}
-        buttons={page.ctaButtons}
-        className="py-8 md:pb-16 md:pt-10"
-      />
+      <AboutHero page={page} />
+      <AboutOrigin page={page} />
+      <AboutServices page={page} />
+      <AboutFounder page={page} />
+      <AboutTalk page={page} />
     </SiteShell>
   );
 }

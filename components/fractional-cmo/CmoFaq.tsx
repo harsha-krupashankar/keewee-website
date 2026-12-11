@@ -1,7 +1,7 @@
 import Container from "@/components/Container";
 import Copy from "@/components/sanity/Copy";
 import type { FractionalCmoPage } from "@/sanity/lib/types";
-import SectionHeading from "./SectionHeading";
+import SectionHeading from "@/components/SectionHeading";
 
 /** Answers stay open here, unlike the accordion used elsewhere: the list is short. */
 export default function CmoFaq({ page }: { page: FractionalCmoPage }) {

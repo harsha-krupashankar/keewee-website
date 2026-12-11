@@ -1,7 +1,7 @@
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import type { FractionalCmoPage } from "@/sanity/lib/types";
-import SectionHeading from "./SectionHeading";
+import SectionHeading from "@/components/SectionHeading";
 
 export default function CmoDuties({ page }: { page: FractionalCmoPage }) {
   if (!page.duties?.length) return null;

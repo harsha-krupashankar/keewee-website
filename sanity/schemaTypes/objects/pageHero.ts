@@ -1,9 +1,8 @@
 import { defineField, defineType } from "sanity";
 
 /**
- * The top-of-page hero shared by About, FAQ, Free audit, Newsletter and Blog.
- * The home page hero is bespoke (two stickers, a footnote) and defines its own
- * fields on `homePage`.
+ * The top-of-page hero shared by FAQ, Free audit, Newsletter and Blog.
+ * The home and About heroes are bespoke and define their own fields.
  */
 export const pageHero = defineType({
   name: "pageHero",
@@ -14,7 +13,7 @@ export const pageHero = defineType({
       name: "badge",
       title: "Badge",
       type: "string",
-      description: "The small pill above the headline, e.g. “About us”.",
+      description: "The small pill above the headline, e.g. “FAQ”.",
     }),
     defineField({
       name: "headline",

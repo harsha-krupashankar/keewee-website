@@ -1,7 +1,7 @@
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import type { FractionalCmoPage } from "@/sanity/lib/types";
-import SectionHeading from "./SectionHeading";
+import SectionHeading from "@/components/SectionHeading";
 
 /** Numbers come from array position, so reordering in the Studio renumbers. */
 export default function CmoSteps({ page }: { page: FractionalCmoPage }) {

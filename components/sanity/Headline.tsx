@@ -25,6 +25,10 @@ const components: PortableTextComponents = {
     // For headlines sitting on an ink band, where the green reads as almost black.
     lime: ({ children }) => <span className="text-lime">{children}</span>,
     rust: ({ children }) => <span className="text-rust">{children}</span>,
+    muted: ({ children }) => <span className="text-muted">{children}</span>,
+    strike: ({ children }) => (
+      <s className="text-faint decoration-rust decoration-4">{children}</s>
+    ),
     strong: ({ children }) => <strong className="font-extrabold">{children}</strong>,
     em: ({ children }) => <em className="italic">{children}</em>,
   },

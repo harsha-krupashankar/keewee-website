@@ -3,7 +3,7 @@ import Reveal from "@/components/Reveal";
 import Copy from "@/components/sanity/Copy";
 import SanityImage from "@/components/sanity/SanityImage";
 import type { FractionalCmoPage } from "@/sanity/lib/types";
-import SectionHeading from "./SectionHeading";
+import SectionHeading from "@/components/SectionHeading";
 
 export default function CmoFounder({ page }: { page: FractionalCmoPage }) {
   if (!page.founderBio?.length) return null;

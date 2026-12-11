@@ -1,7 +1,7 @@
 import Container from "@/components/Container";
 import Headline from "@/components/sanity/Headline";
 import type { FractionalCmoPage } from "@/sanity/lib/types";
-import SectionHeading from "./SectionHeading";
+import SectionHeading from "@/components/SectionHeading";
 
 /** A self-check on an ink band. Plain checkboxes, so ticking works without JS. */
 export default function CmoSigns({ page }: { page: FractionalCmoPage }) {

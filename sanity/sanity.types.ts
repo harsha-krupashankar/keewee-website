@@ -683,28 +683,58 @@ export type BlogIndexPage = {
   seo?: Seo;
 };
 
+export type ServicePageReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "servicePage";
+};
+
 export type AboutPage = {
   _id: string;
   _type: "aboutPage";
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  hero?: PageHero;
-  whatWeAreEyebrow?: string;
-  whatWeAreBody?: RichText;
-  missionEyebrow?: string;
-  missionStatement?: string;
-  storyEyebrow?: string;
-  storyHeadline?: Headline;
-  storyBeats?: Array<string>;
-  teamEyebrow?: string;
-  teamHeadline?: string;
-  teamSticker?: string;
-  teamIntro?: RichText;
-  ctaEyebrow?: string;
-  ctaHeadline?: Headline;
-  ctaBody?: RichText;
-  ctaButtons?: Cta;
+  heroHeadline: Headline;
+  heroLead?: Headline;
+  heroIntro?: RichText;
+  heroCta?: Cta;
+  originHeadline?: Headline;
+  originLines?: Array<{
+    text: Headline;
+    aside?: string;
+    _type: "originLine";
+    _key: string;
+  }>;
+  originBody?: string;
+  originClosing?: string;
+  servicesHeadline?: Headline;
+  servicesIntro?: string;
+  services?: Array<{
+    title: string;
+    description: string;
+    servicePage?: ServicePageReference;
+    _type: "aboutService";
+    _key: string;
+  }>;
+  founderName?: string;
+  founderRole?: string;
+  founderBio?: RichText;
+  founderImage?: Figure;
+  founderQuote?: Headline;
+  founderQuoteBy?: string;
+  founderNote?: RichText;
+  founderEventImage?: Figure;
+  talkHeadline?: Headline;
+  talkBody?: RichText;
+  talkButtons?: Cta;
+  talkContacts?: Array<{
+    title: string;
+    body: RichText;
+    _type: "contactColumn";
+    _key: string;
+  }>;
   seo?: Seo;
 };
 
@@ -998,13 +1028,6 @@ export type ServiceCategory = {
   >;
 };
 
-export type ServicePageReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "servicePage";
-};
-
 export type FunnelStage = {
   _type: "funnelStage";
   title: string;
@@ -1205,6 +1228,7 @@ export type AllSanitySchemaTypes =
   | FreeAuditPage
   | FaqPage
   | BlogIndexPage
+  | ServicePageReference
   | AboutPage
   | HomePage
   | SiteSettings
@@ -1228,7 +1252,6 @@ export type AllSanitySchemaTypes =
   | LegalParagraph
   | CheckboxGroup
   | ServiceCategory
-  | ServicePageReference
   | FunnelStage
   | ServicePage
   | TitledCard
@@ -1487,34 +1510,12 @@ export type HOME_PAGE_QUERY_RESULT = {
 
 // Source: sanity/lib/queries.ts
 // Variable: ABOUT_PAGE_QUERY
-// Query: *[_type == "aboutPage"][0]{    hero { badge, headline, intro, cta { label, href, openInNewTab }, sticker },    whatWeAreEyebrow,    whatWeAreBody,    missionEyebrow,    missionStatement,    storyEyebrow,    storyHeadline,    storyBeats,    teamEyebrow,    teamHeadline,    teamSticker,    teamIntro,    ctaEyebrow,    ctaHeadline,    ctaBody,    ctaButtons { primary { label, href, openInNewTab }, secondary { label, href, openInNewTab } },    seo { title, description, noIndex, image {  ...,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions} },    "team": *[_type == "person" && onTeamPage == true] | order(order asc, name asc) {  _id,  name,  role,  initials,  photo {  ...,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions},  bio,  funFact}  }
+// Query: *[_type == "aboutPage"][0]{    heroHeadline,    heroLead,    heroIntro,    heroCta { primary { label, href, openInNewTab }, secondary { label, href, openInNewTab } },    originHeadline,    originLines[] { _key, text, aside },    originBody,    originClosing,    servicesHeadline,    servicesIntro,    services[] { title, description, "href": servicePage->slug.current },    founderName,    founderRole,    founderBio,    founderImage {  ...,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions},    founderQuote,    founderQuoteBy,    founderNote,    founderEventImage {  ...,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions},    talkHeadline,    talkBody,    talkButtons { primary { label, href, openInNewTab }, secondary { label, href, openInNewTab } },    talkContacts[] { title, body },    seo { title, description, noIndex, image {  ...,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions} }  }
 export type ABOUT_PAGE_QUERY_RESULT = {
-  hero: {
-    badge: string | null;
-    headline: Headline;
-    intro: RichText | null;
-    cta: {
-      label: string;
-      href: string;
-      openInNewTab: boolean | null;
-    } | null;
-    sticker: string | null;
-  } | null;
-  whatWeAreEyebrow: string | null;
-  whatWeAreBody: RichText | null;
-  missionEyebrow: string | null;
-  missionStatement: string | null;
-  storyEyebrow: string | null;
-  storyHeadline: Headline | null;
-  storyBeats: Array<string> | null;
-  teamEyebrow: string | null;
-  teamHeadline: string | null;
-  teamSticker: string | null;
-  teamIntro: RichText | null;
-  ctaEyebrow: string | null;
-  ctaHeadline: Headline | null;
-  ctaBody: RichText | null;
-  ctaButtons: {
+  heroHeadline: Headline;
+  heroLead: Headline | null;
+  heroIntro: RichText | null;
+  heroCta: {
     primary: {
       label: string;
       href: string;
@@ -1526,6 +1527,67 @@ export type ABOUT_PAGE_QUERY_RESULT = {
       openInNewTab: boolean | null;
     } | null;
   } | null;
+  originHeadline: Headline | null;
+  originLines: Array<{
+    _key: string;
+    text: Headline;
+    aside: string | null;
+  }> | null;
+  originBody: string | null;
+  originClosing: string | null;
+  servicesHeadline: Headline | null;
+  servicesIntro: string | null;
+  services: Array<{
+    title: string;
+    description: string;
+    href: string | null;
+  }> | null;
+  founderName: string | null;
+  founderRole: string | null;
+  founderBio: RichText | null;
+  founderImage: {
+    _type: "figure";
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    caption?: string;
+    lqip: string | null;
+    dimensions: SanityImageDimensions | null;
+  } | null;
+  founderQuote: Headline | null;
+  founderQuoteBy: string | null;
+  founderNote: RichText | null;
+  founderEventImage: {
+    _type: "figure";
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    caption?: string;
+    lqip: string | null;
+    dimensions: SanityImageDimensions | null;
+  } | null;
+  talkHeadline: Headline | null;
+  talkBody: RichText | null;
+  talkButtons: {
+    primary: {
+      label: string;
+      href: string;
+      openInNewTab: boolean | null;
+    } | null;
+    secondary: {
+      label: string;
+      href: string;
+      openInNewTab: boolean | null;
+    } | null;
+  } | null;
+  talkContacts: Array<{
+    title: string;
+    body: RichText;
+  }> | null;
   seo: {
     title: string | null;
     description: string | null;
@@ -1542,28 +1604,6 @@ export type ABOUT_PAGE_QUERY_RESULT = {
       dimensions: SanityImageDimensions | null;
     } | null;
   } | null;
-  team: Array<{
-    _id: string;
-    name: string;
-    role: string;
-    initials: string | null;
-    photo: {
-      _type: "figure";
-      asset?: SanityImageAssetReference;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      alt: string;
-      caption?: string;
-      lqip: string | null;
-      dimensions: SanityImageDimensions | null;
-    } | null;
-    bio: string | null;
-    funFact: {
-      label?: string;
-      text?: string;
-    } | null;
-  }>;
 } | null;
 
 // Source: sanity/lib/queries.ts
@@ -2849,7 +2889,7 @@ declare module "@sanity/client" {
   interface SanityQueries {
     '\n  *[_type == "siteSettings"][0]{\n    title,\n    logoMark,\n    tagline,\n    contactEmail,\n    marqueeText,\n    cookieConsent {\n      enabled,\n      title,\n      message,\n      acceptLabel,\n      declineLabel,\n      policyLink { label, href, openInNewTab }\n    },\n    headerNav[] {\n      _type,\n      _type == "link" => { label, href, openInNewTab },\n      _type == "navGroup" => { label, links[] { label, href, openInNewTab } }\n    },\n    headerCta { label, href, openInNewTab },\n    footerGroups[] {\n      title,\n      links[] { label, href, openInNewTab },\n      cta { label, href, openInNewTab }\n    },\n    footerNote,\n    socialLinks[] { platform, href },\n    defaultSeo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} },\n    legalIndexSeo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} }\n  }\n': SITE_SETTINGS_QUERY_RESULT;
     '\n  *[_type == "homePage"][0]{\n    _updatedAt,\n    heroBadge,\n    heroHeadline,\n    heroIntro,\n    heroCta { primary { label, href, openInNewTab }, secondary { label, href, openInNewTab } },\n    heroFootnote,\n    heroStickerA,\n    heroStickerB,\n\n    problemHeader { eyebrow, headline, sticker, intro },\n    problemBody,\n    lookalikes,\n    problemSticker,\n    problemCaption,\n\n    funnelHeader { eyebrow, headline, sticker, intro },\n    funnelStages[] {\n      title,\n      tag,\n      description,\n      bullets,\n      barWidth,\n      "href": servicePage->slug.current\n    },\n    funnelOutcomeSticker,\n    funnelOutcomeText,\n    funnelOutcomeCta { label, href, openInNewTab },\n\n    whyHeader { eyebrow, headline, sticker, intro },\n    whyReasons[] { title, description, tag },\n\n    whoHeader { eyebrow, headline, sticker, intro },\n    whoSegments[] { title, description, tag },\n\n    proofHeader { eyebrow, headline, sticker, intro },\n    proofBody,\n    proofCta { label, href, openInNewTab },\n    proofSticker,\n\n    auditHeader { eyebrow, headline, sticker, intro },\n    auditBody,\n    auditCta { label, href, openInNewTab },\n    auditSticker,\n    auditListTitle,\n    auditItems,\n\n    faqHeader { eyebrow, headline, sticker, intro },\n    faqItems[] { question, answer },\n\n    ctaHeadline,\n    ctaBody,\n    ctaButtons { primary { label, href, openInNewTab }, secondary { label, href, openInNewTab } },\n\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} }\n  }\n': HOME_PAGE_QUERY_RESULT;
-    '\n  *[_type == "aboutPage"][0]{\n    hero { badge, headline, intro, cta { label, href, openInNewTab }, sticker },\n    whatWeAreEyebrow,\n    whatWeAreBody,\n    missionEyebrow,\n    missionStatement,\n    storyEyebrow,\n    storyHeadline,\n    storyBeats,\n    teamEyebrow,\n    teamHeadline,\n    teamSticker,\n    teamIntro,\n    ctaEyebrow,\n    ctaHeadline,\n    ctaBody,\n    ctaButtons { primary { label, href, openInNewTab }, secondary { label, href, openInNewTab } },\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} },\n    "team": *[_type == "person" && onTeamPage == true] | order(order asc, name asc) {\n  _id,\n  name,\n  role,\n  initials,\n  photo {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n  bio,\n  funFact\n}\n  }\n': ABOUT_PAGE_QUERY_RESULT;
+    '\n  *[_type == "aboutPage"][0]{\n    heroHeadline,\n    heroLead,\n    heroIntro,\n    heroCta { primary { label, href, openInNewTab }, secondary { label, href, openInNewTab } },\n\n    originHeadline,\n    originLines[] { _key, text, aside },\n    originBody,\n    originClosing,\n\n    servicesHeadline,\n    servicesIntro,\n    services[] { title, description, "href": servicePage->slug.current },\n\n    founderName,\n    founderRole,\n    founderBio,\n    founderImage {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n    founderQuote,\n    founderQuoteBy,\n    founderNote,\n    founderEventImage {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n},\n\n    talkHeadline,\n    talkBody,\n    talkButtons { primary { label, href, openInNewTab }, secondary { label, href, openInNewTab } },\n    talkContacts[] { title, body },\n\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} }\n  }\n': ABOUT_PAGE_QUERY_RESULT;
     '\n  *[_type == "faqPage"][0]{\n    hero { badge, headline, intro, cta { label, href, openInNewTab }, sticker },\n    ctaHeadline,\n    ctaBody,\n    ctaButtons { primary { label, href, openInNewTab }, secondary { label, href, openInNewTab } },\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} },\n    "groups": *[_type == "faqGroup"] | order(order asc, title asc) {\n      _id,\n      title,\n      navLabel,\n      "slug": slug.current,\n      items[] { question, answer }\n    }\n  }\n': FAQ_PAGE_QUERY_RESULT;
     '\n  *[_type == "freeAuditPage"][0]{\n    hero { badge, headline, intro, cta { label, href, openInNewTab }, sticker },\n    navCtaLabel,\n    coverHeader { eyebrow, headline, sticker, intro },\n    coverCards[] { title, description, tag },\n    forYouHeader { eyebrow, headline, sticker, intro },\n    forYouPointers,\n    deliverablesHeader { eyebrow, headline, sticker, intro },\n    deliverables[] { title, description, tag },\n    formEyebrow,\n    formHeadline,\n    formIntro,\n    formSuccessSticker,\n    formSuccessText,\n    bookingButtonLabel,\n    faqHeader { eyebrow, headline, sticker, intro },\n    faqItems[] { question, answer },\n    proofHeader { eyebrow, headline, sticker, intro },\n    proofSticker,\n    proofBody,\n    ctaHeadline,\n    ctaBody,\n    ctaButton { label, href, openInNewTab },\n    seo { title, description, noIndex, image {\n  ...,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions\n} }\n  }\n': FREE_AUDIT_PAGE_QUERY_RESULT;
     '\n  *[_type == "freeAuditPage"][0].bookingUrl\n': FREE_AUDIT_BOOKING_URL_QUERY_RESULT;
